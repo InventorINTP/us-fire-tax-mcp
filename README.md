@@ -1,5 +1,7 @@
 # us-fire-tax-mcp
 
+<!-- mcp-name: io.github.InventorINTP/us-fire-tax-mcp -->
+
 Deterministic US FIRE tax calculators for AI agents: five verified 2026/2027 engines exposed as a
 zero-dependency **Model Context Protocol (MCP) server** over stdio, plus strict JSON Schema files
 and a prototype HTTP gateway for a future hosted tier.
