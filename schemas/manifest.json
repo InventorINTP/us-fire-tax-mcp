@@ -1,0 +1,46 @@
+{
+  "engine": "us-fire-tax-mcp",
+  "version": "0.1.0",
+  "tools": [
+    {
+      "name": "calc_roth_conversion_ladder",
+      "title": "Roth conversion ladder optimizer",
+      "input_schema": "schemas/calc_roth_conversion_ladder.input.schema.json",
+      "output_schema": "schemas/calc_roth_conversion_ladder.output.schema.json",
+      "input_properties": 19,
+      "required_inputs": []
+    },
+    {
+      "name": "calc_401k_paycheck_plan",
+      "title": "401(k) and Mega Backdoor paycheck planner",
+      "input_schema": "schemas/calc_401k_paycheck_plan.input.schema.json",
+      "output_schema": "schemas/calc_401k_paycheck_plan.output.schema.json",
+      "input_properties": 18,
+      "required_inputs": []
+    },
+    {
+      "name": "calc_fire_bridge_sequence",
+      "title": "FIRE bridge withdrawal sequencer (pre-59 1/2)",
+      "input_schema": "schemas/calc_fire_bridge_sequence.input.schema.json",
+      "output_schema": "schemas/calc_fire_bridge_sequence.output.schema.json",
+      "input_properties": 34,
+      "required_inputs": []
+    },
+    {
+      "name": "calc_roth_5year_basis",
+      "title": "Roth basis and 5-year clock ledger",
+      "input_schema": "schemas/calc_roth_5year_basis.input.schema.json",
+      "output_schema": "schemas/calc_roth_5year_basis.output.schema.json",
+      "input_properties": 5,
+      "required_inputs": []
+    },
+    {
+      "name": "calc_dca_xirr_rebalance",
+      "title": "DCA XIRR vs benchmark and no-sell rebalance",
+      "input_schema": "schemas/calc_dca_xirr_rebalance.input.schema.json",
+      "output_schema": "schemas/calc_dca_xirr_rebalance.output.schema.json",
+      "input_properties": 13,
+      "required_inputs": []
+    }
+  ]
+}

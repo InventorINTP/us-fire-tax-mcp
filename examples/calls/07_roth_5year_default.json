@@ -1,0 +1,9 @@
+{
+  "tool": "calc_roth_5year_basis",
+  "arguments": {
+    "withdrawal": {
+      "amount": 100000
+    }
+  },
+  "note": "Shipped default Persona B with a $100k withdrawal test: $54,500 available now, $4,550 penalty on locked lots."
+}

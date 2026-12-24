@@ -1,0 +1,632 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "description": "Publisher brand",
+          "enum": [
+            "ClearLabel Labs"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact address",
+          "enum": [
+            "medireply.team@gmail.com"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "description": "Server name",
+          "enum": [
+            "us-fire-tax-mcp"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "tax_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Tax year or valuation year used for the official tables; null if not applicable"
+        },
+        "basis": {
+          "type": "string",
+          "description": "official when every figure is official; official_plus_projected when projected fields exist",
+          "enum": [
+            "official",
+            "official_plus_projected"
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable citation id"
+              },
+              "authority": {
+                "type": "string",
+                "description": "Issuing body, for example IRS, CMS, HHS, IRC"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Full citation text"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Verified URL or null"
+              }
+            },
+            "required": [
+              "id",
+              "authority",
+              "reference",
+              "url"
+            ]
+          },
+          "description": "Official sources that back the calculation",
+          "minItems": 1
+        },
+        "projected_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that are projected, not official; empty when none"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model assumptions and limits"
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Plain-language disclaimer"
+        },
+        "pro_workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Pro workbook name"
+            },
+            "price_usd": {
+              "type": "integer",
+              "description": "One-time Gumroad price in USD",
+              "minimum": 0
+            },
+            "bundle_price_usd": {
+              "type": "integer",
+              "description": "Five-workbook bundle price in USD",
+              "minimum": 0
+            },
+            "bundle_note": {
+              "type": "string",
+              "description": "Short bundle description"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL once published, otherwise null"
+            }
+          },
+          "required": [
+            "title",
+            "price_usd",
+            "bundle_price_usd",
+            "bundle_note",
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "engine",
+        "version",
+        "tool",
+        "tax_year",
+        "basis",
+        "citations",
+        "projected_fields",
+        "assumptions",
+        "disclaimer",
+        "pro_workbook"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valuation_date": {
+          "type": "string",
+          "description": "Valuation date"
+        },
+        "monthly": {
+          "type": "number",
+          "description": "Monthly contribution used"
+        },
+        "start_month": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "First contribution month"
+        },
+        "n_months": {
+          "type": "integer",
+          "description": "Number of monthly contributions requested"
+        },
+        "benchmark": {
+          "type": "string",
+          "description": "Benchmark label"
+        },
+        "benchmark_return": {
+          "type": "number",
+          "description": "Assumed benchmark annual total return"
+        },
+        "band_pp": {
+          "type": "number",
+          "description": "Drift band in percentage points"
+        },
+        "next_contribution": {
+          "type": "number",
+          "description": "Next contribution"
+        },
+        "funded_months": {
+          "type": "integer",
+          "description": "Months with a counted contribution"
+        },
+        "first_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of the first counted contribution"
+        },
+        "last_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Date of the last counted contribution"
+        },
+        "contrib_total": {
+          "type": "number",
+          "description": "Total contributed"
+        },
+        "total_value": {
+          "type": "number",
+          "description": "Portfolio value at the valuation date"
+        },
+        "total_gain": {
+          "type": "number",
+          "description": "Total value minus total contributed"
+        },
+        "multiple": {
+          "type": "number",
+          "description": "Total value divided by total contributed"
+        },
+        "xirr": {
+          "type": "number",
+          "description": "Money-weighted annual return"
+        },
+        "npv_at_xirr": {
+          "type": "number",
+          "description": "NPV residual at the solved XIRR (should be near 0)"
+        },
+        "converged": {
+          "type": "boolean",
+          "description": "XIRR solver converged"
+        },
+        "bench_value": {
+          "type": "number",
+          "description": "Benchmark shadow value"
+        },
+        "bench_xirr": {
+          "type": "number",
+          "description": "Benchmark shadow XIRR"
+        },
+        "bench_npv": {
+          "type": "number",
+          "description": "Benchmark shadow NPV residual"
+        },
+        "bench_converged": {
+          "type": "boolean",
+          "description": "Benchmark XIRR converged"
+        },
+        "last_active_index": {
+          "type": "integer",
+          "description": "Index of the last month on or before the valuation date"
+        },
+        "gap_pp": {
+          "type": "number",
+          "description": "XIRR minus benchmark XIRR in percentage points"
+        },
+        "value_gap": {
+          "type": "number",
+          "description": "Portfolio value minus benchmark shadow value"
+        },
+        "targets_sum": {
+          "type": "number",
+          "description": "Sum of target weights"
+        },
+        "targets_ok": {
+          "type": "boolean",
+          "description": "True when target weights sum to 100%"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticker": {
+                "type": "string",
+                "description": "Fund ticker"
+              },
+              "value": {
+                "type": "number",
+                "description": "Current value"
+              },
+              "target": {
+                "type": "number",
+                "description": "Target weight fraction"
+              },
+              "weight": {
+                "type": "number",
+                "description": "Current weight fraction"
+              },
+              "drift_pp": {
+                "type": "number",
+                "description": "Current weight minus target in percentage points"
+              },
+              "status": {
+                "type": "string",
+                "description": "Inside band or Outside band",
+                "enum": [
+                  "Inside band",
+                  "Outside band"
+                ]
+              }
+            },
+            "required": [
+              "ticker",
+              "value",
+              "target",
+              "weight",
+              "drift_pp",
+              "status"
+            ]
+          },
+          "description": "Holdings with weight, drift and band status"
+        },
+        "rebalance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "total_before": {
+              "type": "number",
+              "description": "Total value before the contribution"
+            },
+            "contribution": {
+              "type": "number",
+              "description": "Next contribution"
+            },
+            "total_after": {
+              "type": "number",
+              "description": "Total after the contribution"
+            },
+            "band_pp": {
+              "type": "number",
+              "description": "Drift band in percentage points"
+            },
+            "sum_deficits": {
+              "type": "number",
+              "description": "Total dollars short of target"
+            },
+            "outside_now": {
+              "type": "integer",
+              "description": "Assets outside the band now"
+            },
+            "outside_after": {
+              "type": "integer",
+              "description": "Assets outside the band after the buy"
+            },
+            "buys_total": {
+              "type": "number",
+              "description": "Total buys"
+            },
+            "sells_total": {
+              "type": "number",
+              "description": "Total sells (always 0)"
+            },
+            "rebalance_needed": {
+              "type": "boolean",
+              "description": "True when any asset is outside the band now"
+            },
+            "buys_match": {
+              "type": "boolean",
+              "description": "True when buys sum to the contribution within one cent"
+            },
+            "assets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "description": "Fund ticker"
+                  },
+                  "value": {
+                    "type": "number",
+                    "description": "Current value"
+                  },
+                  "target": {
+                    "type": "number",
+                    "description": "Target weight fraction"
+                  },
+                  "current_weight": {
+                    "type": "number",
+                    "description": "Current weight fraction"
+                  },
+                  "current_drift_pp": {
+                    "type": "number",
+                    "description": "Current drift in percentage points"
+                  },
+                  "current_status": {
+                    "type": "string",
+                    "description": "Inside band or Outside band",
+                    "enum": [
+                      "Inside band",
+                      "Outside band"
+                    ]
+                  },
+                  "target_dollars": {
+                    "type": "number",
+                    "description": "Target dollars after the next contribution"
+                  },
+                  "deficit": {
+                    "type": "number",
+                    "description": "Dollars short of target"
+                  },
+                  "buy": {
+                    "type": "number",
+                    "description": "Dollars of the next contribution to buy"
+                  },
+                  "sell": {
+                    "type": "number",
+                    "description": "Always 0: the plan never sells"
+                  },
+                  "post_value": {
+                    "type": "number",
+                    "description": "Value after the buy"
+                  },
+                  "post_weight": {
+                    "type": "number",
+                    "description": "Weight after the buy"
+                  },
+                  "post_drift_pp": {
+                    "type": "number",
+                    "description": "Drift after the buy in percentage points"
+                  },
+                  "post_status": {
+                    "type": "string",
+                    "description": "Inside band or Outside band after the buy",
+                    "enum": [
+                      "Inside band",
+                      "Outside band"
+                    ]
+                  }
+                },
+                "required": [
+                  "ticker",
+                  "value",
+                  "target",
+                  "current_weight",
+                  "current_drift_pp",
+                  "current_status",
+                  "target_dollars",
+                  "deficit",
+                  "buy",
+                  "sell",
+                  "post_value",
+                  "post_weight",
+                  "post_drift_pp",
+                  "post_status"
+                ]
+              },
+              "description": "Per-asset rebalance plan"
+            }
+          },
+          "required": [
+            "total_before",
+            "contribution",
+            "total_after",
+            "band_pp",
+            "sum_deficits",
+            "outside_now",
+            "outside_after",
+            "buys_total",
+            "sells_total",
+            "rebalance_needed",
+            "buys_match",
+            "assets"
+          ]
+        },
+        "months_to_band": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Months to get every asset inside the band without market moves; null if over 24"
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Plain-language verdict"
+        },
+        "rows": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "index": {
+                "type": "integer",
+                "description": "Month index, 1 to 120 (Jan 2017 = 1)"
+              },
+              "date": {
+                "type": "string",
+                "description": "First day of the month YYYY-MM-DD"
+              },
+              "month": {
+                "type": "string",
+                "description": "Month YYYY-MM"
+              },
+              "contribution": {
+                "type": "number",
+                "description": "Scheduled contribution"
+              },
+              "active": {
+                "type": "integer",
+                "description": "1 when the month is on or before the valuation date"
+              },
+              "counted": {
+                "type": "number",
+                "description": "Contribution counted"
+              },
+              "days": {
+                "type": "integer",
+                "description": "Days from the contribution date to the valuation date"
+              }
+            },
+            "required": [
+              "index",
+              "date",
+              "month",
+              "contribution",
+              "active",
+              "counted",
+              "days"
+            ]
+          },
+          "description": "120-month ledger, null when include_rows is false"
+        },
+        "path": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "month": {
+                "type": "integer",
+                "description": "Months from now, 1 to 24"
+              },
+              "total": {
+                "type": "number",
+                "description": "Total value"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Asset values after the buy"
+              },
+              "buys": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Buys allocated this month"
+              },
+              "outside": {
+                "type": "integer",
+                "description": "Assets outside the band after the buy"
+              }
+            },
+            "required": [
+              "month",
+              "total",
+              "values",
+              "buys",
+              "outside"
+            ]
+          },
+          "description": "24-month drift path, null when include_path is false"
+        }
+      },
+      "required": [
+        "valuation_date",
+        "monthly",
+        "start_month",
+        "n_months",
+        "benchmark",
+        "benchmark_return",
+        "band_pp",
+        "next_contribution",
+        "funded_months",
+        "first_date",
+        "last_date",
+        "contrib_total",
+        "total_value",
+        "total_gain",
+        "multiple",
+        "xirr",
+        "npv_at_xirr",
+        "converged",
+        "bench_value",
+        "bench_xirr",
+        "bench_npv",
+        "bench_converged",
+        "last_active_index",
+        "gap_pp",
+        "value_gap",
+        "targets_sum",
+        "targets_ok",
+        "assets",
+        "rebalance",
+        "months_to_band",
+        "verdict",
+        "rows",
+        "path"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "result"
+  ],
+  "description": "Tool response envelope: official source metadata plus the deterministic result"
+}

@@ -1,0 +1,7 @@
+{
+  "tool": "calc_fire_bridge_sequence",
+  "arguments": {
+    "persona": "B"
+  },
+  "note": "Persona B: 72(t) SEPP bridge, fixed amortization at 5.91%."
+}

@@ -1,0 +1,247 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified preset to start from (A, B or C). Explicit fields override the preset.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "scenario": {
+      "type": "string",
+      "description": "main runs the configured sequence with tax gross-up; the other values run the four gross-withdrawal strategies",
+      "enum": [
+        "main",
+        "sequence",
+        "naive",
+        "sepp",
+        "roth_first"
+      ],
+      "default": "main"
+    },
+    "year": {
+      "type": "integer",
+      "description": "First planning year: 2026 or 2027 official tables",
+      "default": 2027,
+      "enum": [
+        2026,
+        2027
+      ]
+    },
+    "filing": {
+      "type": "string",
+      "description": "Filing status",
+      "enum": [
+        "single",
+        "mfj"
+      ],
+      "default": "single"
+    },
+    "age": {
+      "type": "integer",
+      "description": "Age in the first planning year",
+      "minimum": 20,
+      "maximum": 80,
+      "default": 50
+    },
+    "spend0": {
+      "type": "number",
+      "description": "Year 1 annual spending need",
+      "minimum": 0,
+      "default": 78000
+    },
+    "infl": {
+      "type": "number",
+      "description": "Spending inflation rate",
+      "minimum": -0.1,
+      "maximum": 0.2,
+      "default": 0.025
+    },
+    "growth": {
+      "type": "number",
+      "description": "Annual portfolio growth rate",
+      "minimum": -0.2,
+      "maximum": 0.5,
+      "default": 0.06
+    },
+    "idx": {
+      "type": "number",
+      "description": "Annual indexation rate for projected thresholds",
+      "minimum": 0,
+      "maximum": 0.2,
+      "default": 0.025
+    },
+    "other_ord": {
+      "type": "number",
+      "description": "Year 1 other ordinary taxable income",
+      "minimum": 0,
+      "default": 0
+    },
+    "tax_exempt": {
+      "type": "number",
+      "description": "Year 1 tax-exempt interest",
+      "minimum": 0,
+      "default": 0
+    },
+    "cash0": {
+      "type": "number",
+      "description": "Year 1 starting cash",
+      "minimum": 0,
+      "default": 25000
+    },
+    "taxable0": {
+      "type": "number",
+      "description": "Year 1 starting taxable brokerage value",
+      "minimum": 0,
+      "default": 1100000
+    },
+    "basis0": {
+      "type": "number",
+      "description": "Taxable brokerage cost basis",
+      "minimum": 0,
+      "default": 165000
+    },
+    "roth_basis0": {
+      "type": "number",
+      "description": "Roth IRA contribution basis",
+      "minimum": 0,
+      "default": 135000
+    },
+    "roth_seasoned0": {
+      "type": "number",
+      "description": "Roth conversion principal already past its 5-year clock",
+      "minimum": 0,
+      "default": 0
+    },
+    "roth_unseasoned0": {
+      "type": "number",
+      "description": "Roth conversion principal still inside its 5-year clock",
+      "minimum": 0,
+      "default": 0
+    },
+    "roth_earnings0": {
+      "type": "number",
+      "description": "Roth earnings",
+      "minimum": 0,
+      "default": 60000
+    },
+    "pretax0": {
+      "type": "number",
+      "description": "Pre-tax 401(k) and IRA balance",
+      "minimum": 0,
+      "default": 900000
+    },
+    "sepp_on": {
+      "type": "integer",
+      "description": "1 when a 72(t) SEPP series is active",
+      "default": 0,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "sepp_bal0": {
+      "type": "number",
+      "description": "Separate IRA balance used for the SEPP",
+      "minimum": 0,
+      "default": 0
+    },
+    "sepp_annual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Annual SEPP payment; null auto-sizes fixed amortization at the cap rate",
+      "minimum": 0
+    },
+    "sepp_end_year": {
+      "type": "integer",
+      "description": "Last year of the SEPP compliance period (0 auto-calculates)",
+      "minimum": 2020,
+      "maximum": 2060,
+      "default": 0
+    },
+    "ladder_conv": {
+      "type": "number",
+      "description": "Annual Roth conversion ladder amount while under age 59 1/2",
+      "minimum": 0,
+      "default": 0
+    },
+    "aca_on": {
+      "type": "integer",
+      "description": "1 when ACA Marketplace coverage with a premium tax credit is active",
+      "default": 1,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "hh": {
+      "type": "integer",
+      "description": "Household size for the FPL calculation",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 1
+    },
+    "region": {
+      "type": "number",
+      "description": "FPL regional multiplier",
+      "minimum": 0.5,
+      "maximum": 3,
+      "default": 1.0
+    },
+    "subsidy": {
+      "type": "number",
+      "description": "Year 1 annual premium tax credit at risk",
+      "minimum": 0,
+      "default": 7200
+    },
+    "guard": {
+      "type": "integer",
+      "description": "1 to hold MAGI under the 400% FPL ACA cliff",
+      "default": 1,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "pretax_rate": {
+      "type": "number",
+      "description": "Assumed tax rate on leftover pre-tax dollars for after-tax wealth",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.22
+    },
+    "capgain_rate": {
+      "type": "number",
+      "description": "Assumed tax rate on embedded taxable gains for after-tax wealth",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0.15
+    },
+    "include_rows": {
+      "type": "boolean",
+      "description": "Include the 15-year yearly rows",
+      "default": true
+    },
+    "include_scenarios": {
+      "type": "boolean",
+      "description": "Also run all four gross-withdrawal scenarios",
+      "default": false
+    },
+    "include_rmd": {
+      "type": "boolean",
+      "description": "Also project RMDs after the bridge",
+      "default": false
+    }
+  },
+  "description": "FIRE bridge inputs. Any field may be omitted; the defaults reproduce verified Persona A (age 50, single, ACA cliff)."
+}

@@ -1,0 +1,483 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "description": "Publisher brand",
+          "enum": [
+            "ClearLabel Labs"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact address",
+          "enum": [
+            "medireply.team@gmail.com"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "description": "Server name",
+          "enum": [
+            "us-fire-tax-mcp"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "tax_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Tax year or valuation year used for the official tables; null if not applicable"
+        },
+        "basis": {
+          "type": "string",
+          "description": "official when every figure is official; official_plus_projected when projected fields exist",
+          "enum": [
+            "official",
+            "official_plus_projected"
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable citation id"
+              },
+              "authority": {
+                "type": "string",
+                "description": "Issuing body, for example IRS, CMS, HHS, IRC"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Full citation text"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Verified URL or null"
+              }
+            },
+            "required": [
+              "id",
+              "authority",
+              "reference",
+              "url"
+            ]
+          },
+          "description": "Official sources that back the calculation",
+          "minItems": 1
+        },
+        "projected_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that are projected, not official; empty when none"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model assumptions and limits"
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Plain-language disclaimer"
+        },
+        "pro_workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Pro workbook name"
+            },
+            "price_usd": {
+              "type": "integer",
+              "description": "One-time Gumroad price in USD",
+              "minimum": 0
+            },
+            "bundle_price_usd": {
+              "type": "integer",
+              "description": "Five-workbook bundle price in USD",
+              "minimum": 0
+            },
+            "bundle_note": {
+              "type": "string",
+              "description": "Short bundle description"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL once published, otherwise null"
+            }
+          },
+          "required": [
+            "title",
+            "price_usd",
+            "bundle_price_usd",
+            "bundle_note",
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "engine",
+        "version",
+        "tool",
+        "tax_year",
+        "basis",
+        "citations",
+        "projected_fields",
+        "assumptions",
+        "disclaimer",
+        "pro_workbook"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": "integer",
+          "description": "Tax year used"
+        },
+        "filing": {
+          "type": "string",
+          "description": "Filing status"
+        },
+        "age": {
+          "type": "integer",
+          "description": "Age used"
+        },
+        "deduction": {
+          "type": "number",
+          "description": "Standard deduction incl. age 65 add-on"
+        },
+        "bracket_ceiling": {
+          "type": "number",
+          "description": "Top of the target bracket (taxable income)"
+        },
+        "bracket_room": {
+          "type": "number",
+          "description": "Room under the bracket ceiling after ordinary income and deduction"
+        },
+        "max_conversion_bracket": {
+          "type": "number",
+          "description": "Largest conversion that stays inside the bracket (capped by pre-tax balance)"
+        },
+        "aca": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active": {
+              "type": "boolean",
+              "description": "ACA guardrail active (aca_on and age below Medicare)"
+            },
+            "fpl": {
+              "type": "number",
+              "description": "Federal poverty line for the household and year"
+            },
+            "cliff": {
+              "type": "number",
+              "description": "400% FPL MAGI cliff"
+            },
+            "room": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cliff_crossed": {
+              "type": "boolean",
+              "description": "MAGI after the conversion exceeds the 400% FPL cliff"
+            },
+            "subsidy_at_risk": {
+              "type": "number",
+              "description": "Subsidy amount reported in the input"
+            }
+          },
+          "required": [
+            "active",
+            "fpl",
+            "cliff",
+            "room",
+            "cliff_crossed",
+            "subsidy_at_risk"
+          ]
+        },
+        "irmaa": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active": {
+              "type": "boolean",
+              "description": "IRMAA lookback applies (age at premium year >= Medicare age)"
+            },
+            "premium_year": {
+              "type": "integer",
+              "description": "Medicare premium year tied to this tax year (year + 2)"
+            },
+            "age_at_premium": {
+              "type": "integer",
+              "description": "Age in the premium year"
+            },
+            "base_tier": {
+              "type": "integer",
+              "description": "IRMAA tier before the conversion",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "tier_after": {
+              "type": "integer",
+              "description": "IRMAA tier after the conversion",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "surcharge_annual": {
+              "type": "number",
+              "description": "Annual Part B plus Part D surcharge after the conversion"
+            },
+            "room": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "thresholds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "IRMAA tier thresholds for the premium year"
+            },
+            "projected": {
+              "type": "boolean",
+              "description": "Thresholds are projected (premium year after 2027)"
+            }
+          },
+          "required": [
+            "active",
+            "premium_year",
+            "age_at_premium",
+            "base_tier",
+            "tier_after",
+            "surcharge_annual",
+            "room",
+            "thresholds",
+            "projected"
+          ]
+        },
+        "safe_conversion": {
+          "type": "number",
+          "description": "Largest conversion inside every active guardrail"
+        },
+        "conversion": {
+          "type": "number",
+          "description": "Conversion actually evaluated (custom amount when supplied)"
+        },
+        "tax": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "on_conversion": {
+              "type": "number",
+              "description": "Federal income tax caused by the conversion, including NIIT"
+            },
+            "effective_rate": {
+              "type": "number",
+              "description": "Tax on conversion divided by conversion"
+            },
+            "marginal_rate": {
+              "type": "number",
+              "description": "Marginal ordinary bracket at the top of the conversion"
+            },
+            "base_total": {
+              "type": "number",
+              "description": "Federal tax before the conversion"
+            },
+            "after_total": {
+              "type": "number",
+              "description": "Federal tax after the conversion"
+            },
+            "ordinary_tax": {
+              "type": "number",
+              "description": "Ordinary bracket tax after the conversion"
+            },
+            "pref_tax": {
+              "type": "number",
+              "description": "Tax on preferential income after the conversion"
+            },
+            "niit": {
+              "type": "number",
+              "description": "Net investment income tax after the conversion"
+            }
+          },
+          "required": [
+            "on_conversion",
+            "effective_rate",
+            "marginal_rate",
+            "base_total",
+            "after_total",
+            "ordinary_tax",
+            "pref_tax",
+            "niit"
+          ]
+        },
+        "magi_before": {
+          "type": "number",
+          "description": "MAGI before the conversion"
+        },
+        "magi_after": {
+          "type": "number",
+          "description": "MAGI after the conversion"
+        },
+        "rmd_age": {
+          "type": "integer",
+          "description": "RMD start age derived from the 2027 age"
+        },
+        "binding_guardrail": {
+          "type": "string",
+          "description": "Limiting constraint: bracket, aca_cliff, irmaa, pre_tax_balance, custom or none",
+          "enum": [
+            "bracket",
+            "aca_cliff",
+            "irmaa",
+            "pre_tax_balance",
+            "custom",
+            "none"
+          ]
+        },
+        "bracket_fill_only": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "conversion": {
+              "type": "number",
+              "description": "Largest conversion inside the bracket ignoring ACA and IRMAA"
+            },
+            "tax": {
+              "type": "number",
+              "description": "Federal tax caused by that conversion"
+            },
+            "effective_rate": {
+              "type": "number",
+              "description": "Effective rate on that conversion"
+            },
+            "irmaa_tier": {
+              "type": "integer",
+              "description": "IRMAA tier after that conversion",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "aca_cliff_crossed": {
+              "type": "boolean",
+              "description": "Whether that conversion crosses the ACA cliff"
+            }
+          },
+          "required": [
+            "conversion",
+            "tax",
+            "effective_rate",
+            "irmaa_tier",
+            "aca_cliff_crossed"
+          ]
+        },
+        "ladder": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer",
+                "description": "Calendar year"
+              },
+              "age": {
+                "type": "integer",
+                "description": "Age in that year"
+              },
+              "start": {
+                "type": "number",
+                "description": "Pre-tax balance at the start of the year"
+              },
+              "conv": {
+                "type": "number",
+                "description": "Conversion amount that year"
+              },
+              "end": {
+                "type": "number",
+                "description": "Pre-tax balance at the end of the year after growth"
+              },
+              "unlock": {
+                "type": "string",
+                "description": "Date the converted amount becomes penalty-free"
+              }
+            },
+            "required": [
+              "year",
+              "age",
+              "start",
+              "conv",
+              "end",
+              "unlock"
+            ]
+          },
+          "description": "Constant-conversion ladder projection, null when include_ladder is false"
+        }
+      },
+      "required": [
+        "year",
+        "filing",
+        "age",
+        "deduction",
+        "bracket_ceiling",
+        "bracket_room",
+        "max_conversion_bracket",
+        "aca",
+        "irmaa",
+        "safe_conversion",
+        "conversion",
+        "tax",
+        "magi_before",
+        "magi_after",
+        "rmd_age",
+        "binding_guardrail",
+        "bracket_fill_only",
+        "ladder"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "result"
+  ],
+  "description": "Tool response envelope: official source metadata plus the deterministic result"
+}

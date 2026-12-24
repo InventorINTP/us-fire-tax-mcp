@@ -1,0 +1,8 @@
+{
+  "tool": "calc_roth_conversion_ladder",
+  "arguments": {
+    "persona": "B",
+    "include_ladder": true
+  },
+  "note": "Persona B: IRMAA lookback binds the conversion; IRMAA threshold is projected for premium year 2029."
+}

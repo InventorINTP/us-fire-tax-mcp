@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "us-fire-tax-mcp"
+version = "0.1.0"
+description = "Deterministic US FIRE tax calculators (Roth ladder, 401(k), bridge withdrawals, Roth 5-year clock, DCA XIRR) as a zero-dependency MCP server for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ClearLabel Labs", email = "medireply.team@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "fire", "tax", "roth", "401k", "xirr", "irs"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.20"]
+
+[project.scripts]
+us-fire-tax-mcp = "us_fire_tax_mcp.server:_cli"
+us-fire-tax-mcp-http = "us_fire_tax_mcp.http_gateway:serve"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+us_fire_tax_mcp = ["engines/PROVENANCE.json", "engines/qa/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

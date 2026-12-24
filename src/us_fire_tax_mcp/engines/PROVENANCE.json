@@ -1,0 +1,47 @@
+{
+  "note": "Vendored from work/fire-0*/; only em/en dashes in comments and docstrings were normalized to '-'.",
+  "engines": [
+    {
+      "module": "eng01_roth_ladder.py",
+      "source_path": "work/fire-01-roth-ladder/engine.py",
+      "source_sha256": "26a5ec156967761a0b4659dc7bf5b8a122ca23fba926cb2ba36a168201a6d474",
+      "vendored_sha256": "b683461ca8f3a8cfc85bbbfd4a3926c8eee8f1a01ec0a580f28594ad4607a478",
+      "dash_replacements": 3
+    },
+    {
+      "module": "eng02_401k_planner.py",
+      "source_path": "work/fire-02-401k-planner/build/engine.py",
+      "source_sha256": "3402eecdc3cdcaaf7a070a52d22e290483ffb77b5c8e948387e9aa0f2c048415",
+      "vendored_sha256": "4d3936d2f1bfaf6d09c7b02beddef1d63ef353ae072d1354165dc2703713776f",
+      "dash_replacements": 9
+    },
+    {
+      "module": "eng03_bridge_sequencer.py",
+      "source_path": "work/fire-03-bridge-sequencer/engine.py",
+      "source_sha256": "66408fa17c85a30e7b2f7a4b0cbfb455e1194fdd70796a33ab8305bb6a6d785d",
+      "vendored_sha256": "66408fa17c85a30e7b2f7a4b0cbfb455e1194fdd70796a33ab8305bb6a6d785d",
+      "dash_replacements": 0
+    },
+    {
+      "module": "eng04_roth_5year.py",
+      "source_path": "work/fire-04-roth-5year-ledger/engine.py",
+      "source_sha256": "5d1c82678683f607a5e98a9482dc9c4a74df48101419d6cc466f95c5d295d65a",
+      "vendored_sha256": "5d1c82678683f607a5e98a9482dc9c4a74df48101419d6cc466f95c5d295d65a",
+      "dash_replacements": 0
+    },
+    {
+      "module": "eng05_dca_rebalance.py",
+      "source_path": "work/fire-05-dca-benchmark-rebalance/engine.py",
+      "source_sha256": "e3f16311df17af19e9d63b2afd333472cf030b63af87786965e79bdb5a0b9583",
+      "vendored_sha256": "e3f16311df17af19e9d63b2afd333472cf030b63af87786965e79bdb5a0b9583",
+      "dash_replacements": 0
+    }
+  ],
+  "data_files": [
+    {
+      "path": "qa/ref_tables.json",
+      "source_path": "work/fire-03-bridge-sequencer/qa/ref_tables.json",
+      "sha256": "1023cceda86349e06c502e76708d736ec53e2f8658eed2021e74cfaeb5dad0f4"
+    }
+  ]
+}

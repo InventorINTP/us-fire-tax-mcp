@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.InventorINTP/us-fire-tax-mcp",
+  "title": "US FIRE Tax MCP",
+  "description": "Deterministic US FIRE tax calculators: Roth ladder, 401(k), bridge, 5-year clock, DCA XIRR.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/InventorINTP/us-fire-tax-mcp",
+  "repository": {
+    "url": "https://github.com/InventorINTP/us-fire-tax-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "us-fire-tax-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

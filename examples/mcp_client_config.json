@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "us-fire-tax-mcp": {
+      "command": "us-fire-tax-mcp",
+      "args": [],
+      "env": {}
+    },
+    "us-fire-tax-mcp-from-source": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "us_fire_tax_mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "work/us-fire-tax-mcp/src"
+      }
+    }
+  }
+}

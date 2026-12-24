@@ -1,0 +1,9 @@
+{
+  "tool": "calc_fire_bridge_sequence",
+  "arguments": {
+    "persona": "A",
+    "include_scenarios": true,
+    "include_rmd": true
+  },
+  "note": "Persona A: ACA cliff held for 9 bridge years; 4 strategy comparisons plus RMD projection."
+}

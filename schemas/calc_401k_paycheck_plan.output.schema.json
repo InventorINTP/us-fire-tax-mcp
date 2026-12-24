@@ -1,0 +1,458 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "description": "Publisher brand",
+          "enum": [
+            "ClearLabel Labs"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact address",
+          "enum": [
+            "medireply.team@gmail.com"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "description": "Server name",
+          "enum": [
+            "us-fire-tax-mcp"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "tax_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Tax year or valuation year used for the official tables; null if not applicable"
+        },
+        "basis": {
+          "type": "string",
+          "description": "official when every figure is official; official_plus_projected when projected fields exist",
+          "enum": [
+            "official",
+            "official_plus_projected"
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable citation id"
+              },
+              "authority": {
+                "type": "string",
+                "description": "Issuing body, for example IRS, CMS, HHS, IRC"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Full citation text"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Verified URL or null"
+              }
+            },
+            "required": [
+              "id",
+              "authority",
+              "reference",
+              "url"
+            ]
+          },
+          "description": "Official sources that back the calculation",
+          "minItems": 1
+        },
+        "projected_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that are projected, not official; empty when none"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model assumptions and limits"
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Plain-language disclaimer"
+        },
+        "pro_workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Pro workbook name"
+            },
+            "price_usd": {
+              "type": "integer",
+              "description": "One-time Gumroad price in USD",
+              "minimum": 0
+            },
+            "bundle_price_usd": {
+              "type": "integer",
+              "description": "Five-workbook bundle price in USD",
+              "minimum": 0
+            },
+            "bundle_note": {
+              "type": "string",
+              "description": "Short bundle description"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL once published, otherwise null"
+            }
+          },
+          "required": [
+            "title",
+            "price_usd",
+            "bundle_price_usd",
+            "bundle_note",
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "engine",
+        "version",
+        "tool",
+        "tax_year",
+        "basis",
+        "citations",
+        "projected_fields",
+        "assumptions",
+        "disclaimer",
+        "pro_workbook"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": "integer",
+          "description": "Tax year used"
+        },
+        "age": {
+          "type": "integer",
+          "description": "Age used"
+        },
+        "salary": {
+          "type": "number",
+          "description": "Base salary used"
+        },
+        "pay_freq": {
+          "type": "integer",
+          "description": "Paychecks per year"
+        },
+        "periods_remaining": {
+          "type": "integer",
+          "description": "Remaining pay periods used"
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "elective": {
+              "type": "number",
+              "description": "402(g) elective deferral limit"
+            },
+            "catchup": {
+              "type": "number",
+              "description": "Catch-up amount for this age"
+            },
+            "catchup_kind": {
+              "type": "string",
+              "description": "none, regular or super",
+              "enum": [
+                "none",
+                "regular",
+                "super"
+              ]
+            },
+            "catchup_label": {
+              "type": "string",
+              "description": "Human-readable catch-up label"
+            },
+            "elective_target": {
+              "type": "number",
+              "description": "Elective limit plus catch-up"
+            },
+            "dc415c": {
+              "type": "number",
+              "description": "415(c) annual additions limit"
+            },
+            "comp": {
+              "type": "number",
+              "description": "401(a)(17) compensation limit"
+            },
+            "ira": {
+              "type": "number",
+              "description": "IRA contribution limit"
+            },
+            "ira_cu": {
+              "type": "number",
+              "description": "IRA catch-up amount"
+            },
+            "hsa_self": {
+              "type": "number",
+              "description": "HSA self-only limit"
+            },
+            "hsa_fam": {
+              "type": "number",
+              "description": "HSA family limit"
+            },
+            "hsa_cu": {
+              "type": "number",
+              "description": "HSA catch-up amount"
+            }
+          },
+          "required": [
+            "elective",
+            "catchup",
+            "catchup_kind",
+            "catchup_label",
+            "elective_target",
+            "dc415c",
+            "comp",
+            "ira",
+            "ira_cu",
+            "hsa_self",
+            "hsa_fam",
+            "hsa_cu"
+          ]
+        },
+        "per_period": {
+          "type": "number",
+          "description": "Base gross per paycheck"
+        },
+        "remaining_pay": {
+          "type": "number",
+          "description": "Remaining base pay plus eligible bonuses"
+        },
+        "rem_need": {
+          "type": "number",
+          "description": "Elective deferral still needed to reach the target"
+        },
+        "exact_pct": {
+          "type": "number",
+          "description": "Exact deferral percent needed"
+        },
+        "recommended_pct": {
+          "type": "number",
+          "description": "Smallest percent in the plan step that reaches the target"
+        },
+        "annual_elective": {
+          "type": "number",
+          "description": "Projected annual elective deferral including YTD"
+        },
+        "counted_elective": {
+          "type": "number",
+          "description": "Elective deferral counted against the 402(g) limit"
+        },
+        "catchup_used": {
+          "type": "number",
+          "description": "Amount above the elective limit treated as catch-up"
+        },
+        "annual_match": {
+          "type": "number",
+          "description": "Projected annual employer match including YTD and true-up credit"
+        },
+        "total_lost": {
+          "type": "number",
+          "description": "Match lost this year without a true-up"
+        },
+        "true_up_credit": {
+          "type": "number",
+          "description": "Match restored by a true-up"
+        },
+        "dc_cap": {
+          "type": "number",
+          "description": "Applicable 415(c) cap after the compensation limit"
+        },
+        "additions": {
+          "type": "number",
+          "description": "Annual additions counted against 415(c)"
+        },
+        "mb_room": {
+          "type": "number",
+          "description": "Remaining Mega Backdoor Roth room"
+        },
+        "mb_pct_of_remaining_pay": {
+          "type": "number",
+          "description": "Mega Backdoor room as percent of remaining pay"
+        },
+        "hit_period": {
+          "type": "integer",
+          "description": "Paycheck number where the elective limit is reached (0 if not reached)"
+        },
+        "zero_deferral_periods": {
+          "type": "integer",
+          "description": "Paychecks with zero deferral after the limit is reached"
+        },
+        "first_zero_period": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "First zero-deferral paycheck number or null"
+        },
+        "final_check_shortfall": {
+          "type": "number",
+          "description": "Match shortfall on the final paycheck"
+        },
+        "short_of_target": {
+          "type": "number",
+          "description": "Elective deferral short of the annual target"
+        },
+        "rows": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "i": {
+                "type": "integer",
+                "description": "Paycheck number, 1-based"
+              },
+              "base": {
+                "type": "number",
+                "description": "Base gross pay for the paycheck"
+              },
+              "bonus": {
+                "type": "number",
+                "description": "Bonus on this paycheck"
+              },
+              "gross": {
+                "type": "number",
+                "description": "Total gross for the paycheck"
+              },
+              "pct": {
+                "type": "number",
+                "description": "Recommended deferral percent applied"
+              },
+              "want": {
+                "type": "number",
+                "description": "Deferral wanted at that percent"
+              },
+              "actual": {
+                "type": "number",
+                "description": "Deferral payroll actually withholds after the limit"
+              },
+              "limit_left_after": {
+                "type": "number",
+                "description": "Elective deferral room left after this paycheck"
+              },
+              "cum_deferral": {
+                "type": "number",
+                "description": "Cumulative elective deferral including YTD"
+              },
+              "cap_dollars": {
+                "type": "number",
+                "description": "Match cap dollars for this paycheck"
+              },
+              "full_match": {
+                "type": "number",
+                "description": "Full match available on this paycheck"
+              },
+              "match": {
+                "type": "number",
+                "description": "Match actually earned"
+              },
+              "lost": {
+                "type": "number",
+                "description": "Match lost on this paycheck (0 with true-up)"
+              }
+            },
+            "required": [
+              "i",
+              "base",
+              "bonus",
+              "gross",
+              "pct",
+              "want",
+              "actual",
+              "limit_left_after",
+              "cum_deferral",
+              "cap_dollars",
+              "full_match",
+              "match",
+              "lost"
+            ]
+          },
+          "description": "Per-paycheck schedule, null when include_rows is false"
+        }
+      },
+      "required": [
+        "year",
+        "age",
+        "salary",
+        "pay_freq",
+        "periods_remaining",
+        "limits",
+        "per_period",
+        "remaining_pay",
+        "rem_need",
+        "exact_pct",
+        "recommended_pct",
+        "annual_elective",
+        "counted_elective",
+        "catchup_used",
+        "annual_match",
+        "total_lost",
+        "true_up_credit",
+        "dc_cap",
+        "additions",
+        "mb_room",
+        "mb_pct_of_remaining_pay",
+        "hit_period",
+        "zero_deferral_periods",
+        "first_zero_period",
+        "final_check_shortfall",
+        "short_of_target",
+        "rows"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "result"
+  ],
+  "description": "Tool response envelope: official source metadata plus the deterministic result"
+}

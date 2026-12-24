@@ -1,0 +1,1214 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "description": "Publisher brand",
+          "enum": [
+            "ClearLabel Labs"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact address",
+          "enum": [
+            "medireply.team@gmail.com"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "description": "Server name",
+          "enum": [
+            "us-fire-tax-mcp"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "tax_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Tax year or valuation year used for the official tables; null if not applicable"
+        },
+        "basis": {
+          "type": "string",
+          "description": "official when every figure is official; official_plus_projected when projected fields exist",
+          "enum": [
+            "official",
+            "official_plus_projected"
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable citation id"
+              },
+              "authority": {
+                "type": "string",
+                "description": "Issuing body, for example IRS, CMS, HHS, IRC"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Full citation text"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Verified URL or null"
+              }
+            },
+            "required": [
+              "id",
+              "authority",
+              "reference",
+              "url"
+            ]
+          },
+          "description": "Official sources that back the calculation",
+          "minItems": 1
+        },
+        "projected_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that are projected, not official; empty when none"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model assumptions and limits"
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Plain-language disclaimer"
+        },
+        "pro_workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Pro workbook name"
+            },
+            "price_usd": {
+              "type": "integer",
+              "description": "One-time Gumroad price in USD",
+              "minimum": 0
+            },
+            "bundle_price_usd": {
+              "type": "integer",
+              "description": "Five-workbook bundle price in USD",
+              "minimum": 0
+            },
+            "bundle_note": {
+              "type": "string",
+              "description": "Short bundle description"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL once published, otherwise null"
+            }
+          },
+          "required": [
+            "title",
+            "price_usd",
+            "bundle_price_usd",
+            "bundle_note",
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "engine",
+        "version",
+        "tool",
+        "tax_year",
+        "basis",
+        "citations",
+        "projected_fields",
+        "assumptions",
+        "disclaimer",
+        "pro_workbook"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "description": "main or the scenario key that was run",
+          "enum": [
+            "main",
+            "sequence",
+            "naive",
+            "sepp",
+            "roth_first"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "filing": {
+              "type": "string"
+            },
+            "age": {
+              "type": "integer"
+            },
+            "spend0": {
+              "type": "number"
+            },
+            "infl": {
+              "type": "number"
+            },
+            "growth": {
+              "type": "number"
+            },
+            "idx": {
+              "type": "number"
+            },
+            "other_ord": {
+              "type": "number"
+            },
+            "tax_exempt": {
+              "type": "number"
+            },
+            "cash0": {
+              "type": "number"
+            },
+            "taxable0": {
+              "type": "number"
+            },
+            "basis0": {
+              "type": "number"
+            },
+            "roth_basis0": {
+              "type": "number"
+            },
+            "roth_seasoned0": {
+              "type": "number"
+            },
+            "roth_unseasoned0": {
+              "type": "number"
+            },
+            "roth_earnings0": {
+              "type": "number"
+            },
+            "pretax0": {
+              "type": "number"
+            },
+            "sepp_on": {
+              "type": "integer"
+            },
+            "sepp_bal0": {
+              "type": "number"
+            },
+            "sepp_annual": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sepp_end_year": {
+              "type": "integer"
+            },
+            "ladder_conv": {
+              "type": "number"
+            },
+            "aca_on": {
+              "type": "integer"
+            },
+            "hh": {
+              "type": "integer"
+            },
+            "region": {
+              "type": "number"
+            },
+            "subsidy": {
+              "type": "number"
+            },
+            "guard": {
+              "type": "integer"
+            },
+            "pretax_rate": {
+              "type": "number"
+            },
+            "capgain_rate": {
+              "type": "number"
+            }
+          },
+          "description": "Effective inputs after applying any persona preset"
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Scenario key (scenario mode only)"
+            },
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Scenario label (scenario mode only)"
+            },
+            "sepp_available": {
+              "type": "boolean",
+              "description": "Whether SEPP is configured (scenario mode only)"
+            },
+            "all_in_cost": {
+              "type": "number",
+              "description": "Total tax plus subsidy lost (scenario mode only)"
+            },
+            "subsidy_kept": {
+              "type": "number",
+              "description": "Subsidy baseline minus subsidy lost (scenario mode only)"
+            },
+            "score": {
+              "type": "number",
+              "description": "After-tax wealth plus subsidy kept minus shortfall (scenario mode only)"
+            },
+            "subsidy_baseline": {
+              "type": "number",
+              "description": "Subsidy if MAGI stays under the cliff every ACA year"
+            },
+            "bridge_years": {
+              "type": "integer",
+              "description": "Years before age 59 1/2"
+            },
+            "bridge_tax": {
+              "type": "number",
+              "description": "Tax during the bridge"
+            },
+            "bridge_penalty": {
+              "type": "number",
+              "description": "Penalty during the bridge"
+            },
+            "bridge_subsidy_lost": {
+              "type": "number",
+              "description": "Subsidy lost during the bridge"
+            },
+            "bridge_cliff_years": {
+              "type": "integer",
+              "description": "Bridge years over the ACA cliff"
+            },
+            "bridge_shortfall": {
+              "type": "number",
+              "description": "Bridge shortfall"
+            },
+            "bridge_pretax_tapped": {
+              "type": "number",
+              "description": "401(k) tapped before 59 1/2"
+            },
+            "first_pretax_year": {
+              "type": "integer",
+              "description": "First year index that taps pre-tax money (0 if never)"
+            },
+            "total_withdrawn": {
+              "type": "number",
+              "description": "Total withdrawn over 15 years"
+            },
+            "total_add": {
+              "type": "number",
+              "description": "Total cash used"
+            },
+            "total_taxable": {
+              "type": "number",
+              "description": "Total taxable brokerage sold"
+            },
+            "total_ltcg": {
+              "type": "number",
+              "description": "Total long-term capital gain"
+            },
+            "total_roth_basis": {
+              "type": "number",
+              "description": "Total Roth basis used"
+            },
+            "total_roth_conv": {
+              "type": "number",
+              "description": "Total seasoned Roth conversion used"
+            },
+            "total_sepp": {
+              "type": "number",
+              "description": "Total SEPP distributions"
+            },
+            "total_pretax": {
+              "type": "number",
+              "description": "Total pre-tax withdrawals"
+            },
+            "total_conv": {
+              "type": "number",
+              "description": "Total Roth conversions"
+            },
+            "total_fed_tax": {
+              "type": "number",
+              "description": "Total federal tax"
+            },
+            "total_penalty": {
+              "type": "number",
+              "description": "Total 10% penalty"
+            },
+            "total_tax": {
+              "type": "number",
+              "description": "Total tax plus penalty"
+            },
+            "total_subsidy_lost": {
+              "type": "number",
+              "description": "Total subsidy lost"
+            },
+            "total_shortfall": {
+              "type": "number",
+              "description": "Total unmet spending"
+            },
+            "cliff_years": {
+              "type": "integer",
+              "description": "Total years over the ACA cliff"
+            },
+            "irmaa_tier_years": {
+              "type": "integer",
+              "description": "Years with an IRMAA tier above 0"
+            },
+            "first_year_tax": {
+              "type": "number",
+              "description": "Year 1 tax plus penalty"
+            },
+            "first_year_magi": {
+              "type": "number",
+              "description": "Year 1 MAGI"
+            },
+            "first_year_withdrawn": {
+              "type": "number",
+              "description": "Year 1 gross withdrawn"
+            },
+            "first_year_penalty": {
+              "type": "number",
+              "description": "Year 1 penalty"
+            },
+            "end_cash": {
+              "type": "number",
+              "description": "Ending cash after 15 years"
+            },
+            "end_taxable": {
+              "type": "number",
+              "description": "Ending taxable brokerage"
+            },
+            "end_basis": {
+              "type": "number",
+              "description": "Ending taxable basis"
+            },
+            "end_roth": {
+              "type": "number",
+              "description": "Ending Roth balance"
+            },
+            "end_pretax": {
+              "type": "number",
+              "description": "Ending pre-tax balance"
+            },
+            "end_sepp": {
+              "type": "number",
+              "description": "Ending SEPP balance"
+            },
+            "after_tax_wealth": {
+              "type": "number",
+              "description": "After-tax wealth after 15 years"
+            },
+            "deplete_cash": {
+              "type": "integer",
+              "description": "Year cash is depleted (0 if not)"
+            },
+            "deplete_taxable": {
+              "type": "integer",
+              "description": "Year taxable is depleted (0 if not)"
+            },
+            "deplete_roth_basis": {
+              "type": "integer",
+              "description": "Year Roth basis is depleted (0 if not)"
+            },
+            "deplete_roth_seasoned": {
+              "type": "integer",
+              "description": "Year seasoned Roth is depleted (0 if not)"
+            },
+            "deplete_pretax": {
+              "type": "integer",
+              "description": "Year pre-tax is depleted (0 if not)"
+            },
+            "deplete_sepp": {
+              "type": "integer",
+              "description": "Year SEPP is depleted (0 if not)"
+            }
+          },
+          "required": [
+            "bridge_years",
+            "bridge_tax",
+            "bridge_penalty",
+            "bridge_subsidy_lost",
+            "bridge_cliff_years",
+            "bridge_shortfall",
+            "bridge_pretax_tapped",
+            "first_pretax_year",
+            "total_withdrawn",
+            "total_fed_tax",
+            "total_penalty",
+            "total_tax",
+            "total_subsidy_lost",
+            "total_shortfall",
+            "cliff_years",
+            "irmaa_tier_years",
+            "first_year_tax",
+            "first_year_magi",
+            "first_year_withdrawn",
+            "first_year_penalty",
+            "end_cash",
+            "end_taxable",
+            "end_basis",
+            "end_roth",
+            "end_pretax",
+            "end_sepp",
+            "after_tax_wealth",
+            "deplete_cash",
+            "deplete_taxable",
+            "deplete_roth_basis",
+            "deplete_roth_seasoned",
+            "deplete_pretax",
+            "deplete_sepp"
+          ]
+        },
+        "rows": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "t": {
+                "type": "integer",
+                "description": "Planning year index, 1 to 15"
+              },
+              "year": {
+                "type": "integer",
+                "description": "Calendar year"
+              },
+              "age": {
+                "type": "integer",
+                "description": "Age in that year"
+              },
+              "spend": {
+                "type": "number",
+                "description": "Spending need for the year"
+              },
+              "other_ord": {
+                "type": "number",
+                "description": "Other ordinary income for the year"
+              },
+              "conv": {
+                "type": "number",
+                "description": "Roth conversion ladder amount"
+              },
+              "matured": {
+                "type": "number",
+                "description": "Ladder conversion that completes its 5-year clock this year"
+              },
+              "sepp_taken": {
+                "type": "number",
+                "description": "SEPP distribution"
+              },
+              "cash_used": {
+                "type": "number",
+                "description": "Cash used"
+              },
+              "taxable_sold": {
+                "type": "number",
+                "description": "Taxable brokerage sold"
+              },
+              "ltcg": {
+                "type": "number",
+                "description": "Long-term capital gain realized"
+              },
+              "roth_basis_used": {
+                "type": "number",
+                "description": "Roth contribution basis used"
+              },
+              "roth_conv_used": {
+                "type": "number",
+                "description": "Seasoned Roth conversion principal used"
+              },
+              "pretax_used": {
+                "type": "number",
+                "description": "Pre-tax withdrawal (penalized before 59 1/2)"
+              },
+              "surplus": {
+                "type": "number",
+                "description": "SEPP surplus left in cash"
+              },
+              "shortfall": {
+                "type": "number",
+                "description": "Unmet spending need"
+              },
+              "need": {
+                "type": "number",
+                "description": "Gross withdrawal target after tax gross-up"
+              },
+              "tax_grossup": {
+                "type": "number",
+                "description": "Tax amount from the first gross-up pass"
+              },
+              "ordinary": {
+                "type": "number",
+                "description": "Ordinary taxable income"
+              },
+              "deduction": {
+                "type": "number",
+                "description": "Standard deduction for the year"
+              },
+              "fed_tax": {
+                "type": "number",
+                "description": "Total federal tax including NIIT"
+              },
+              "ord_tax": {
+                "type": "number",
+                "description": "Ordinary bracket tax"
+              },
+              "pref_tax": {
+                "type": "number",
+                "description": "Preferential rate tax"
+              },
+              "niit": {
+                "type": "number",
+                "description": "Net investment income tax"
+              },
+              "penalty": {
+                "type": "number",
+                "description": "10% early-distribution penalty"
+              },
+              "total_tax": {
+                "type": "number",
+                "description": "Federal tax plus penalty"
+              },
+              "marginal": {
+                "type": "number",
+                "description": "Marginal ordinary bracket rate"
+              },
+              "aca_active": {
+                "type": "boolean",
+                "description": "ACA guardrail active this year"
+              },
+              "tax_passes": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Four tax gross-up passes",
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "spend_after_tax": {
+                "type": "number",
+                "description": "Spending covered after tax"
+              },
+              "magi": {
+                "type": "number",
+                "description": "Modified adjusted gross income"
+              },
+              "fpl": {
+                "type": "number",
+                "description": "Federal poverty line for the year"
+              },
+              "cliff": {
+                "type": "number",
+                "description": "400% FPL cliff"
+              },
+              "pct_fpl": {
+                "type": "number",
+                "description": "MAGI as a multiple of FPL (1.0 = 100%)"
+              },
+              "cliff_cross": {
+                "type": "boolean",
+                "description": "MAGI exceeds the cliff"
+              },
+              "sub_lost": {
+                "type": "number",
+                "description": "Subsidy lost this year"
+              },
+              "irmaa_active": {
+                "type": "boolean",
+                "description": "IRMAA lookback applies this year"
+              },
+              "prem_year": {
+                "type": "integer",
+                "description": "Medicare premium year tied to this year"
+              },
+              "tier": {
+                "type": "integer",
+                "description": "IRMAA tier after this year's MAGI",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "surcharge": {
+                "type": "number",
+                "description": "Annual IRMAA surcharge"
+              },
+              "tier1_line": {
+                "type": "number",
+                "description": "IRMAA tier 1 threshold"
+              },
+              "bal_start": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cash": {
+                    "type": "number",
+                    "description": "cash"
+                  },
+                  "taxable": {
+                    "type": "number",
+                    "description": "taxable"
+                  },
+                  "basis": {
+                    "type": "number",
+                    "description": "basis"
+                  },
+                  "roth_basis": {
+                    "type": "number",
+                    "description": "roth_basis"
+                  },
+                  "roth_seasoned": {
+                    "type": "number",
+                    "description": "roth_seasoned"
+                  },
+                  "roth_unseasoned": {
+                    "type": "number",
+                    "description": "roth_unseasoned"
+                  },
+                  "roth_earnings": {
+                    "type": "number",
+                    "description": "roth_earnings"
+                  },
+                  "pretax": {
+                    "type": "number",
+                    "description": "pretax"
+                  },
+                  "sepp": {
+                    "type": "number",
+                    "description": "sepp"
+                  }
+                },
+                "required": [
+                  "cash",
+                  "taxable",
+                  "basis",
+                  "roth_basis",
+                  "roth_seasoned",
+                  "roth_unseasoned",
+                  "roth_earnings",
+                  "pretax",
+                  "sepp"
+                ]
+              },
+              "cash_end": {
+                "type": "number",
+                "description": "Ending cash"
+              },
+              "taxable_end": {
+                "type": "number",
+                "description": "Ending taxable brokerage"
+              },
+              "basis_end": {
+                "type": "number",
+                "description": "Ending taxable basis"
+              },
+              "roth_basis_end": {
+                "type": "number",
+                "description": "Ending Roth contribution basis"
+              },
+              "roth_seasoned_end": {
+                "type": "number",
+                "description": "Ending seasoned Roth conversion principal"
+              },
+              "roth_unseasoned_end": {
+                "type": "number",
+                "description": "Ending unseasoned Roth conversion principal"
+              },
+              "roth_earn_end": {
+                "type": "number",
+                "description": "Ending Roth earnings"
+              },
+              "roth_total_end": {
+                "type": "number",
+                "description": "Ending total Roth balance"
+              },
+              "pretax_end": {
+                "type": "number",
+                "description": "Ending pre-tax balance"
+              },
+              "sepp_end": {
+                "type": "number",
+                "description": "Ending SEPP balance"
+              }
+            },
+            "required": [
+              "t",
+              "year",
+              "age",
+              "spend",
+              "conv",
+              "sepp_taken",
+              "cash_used",
+              "taxable_sold",
+              "ltcg",
+              "roth_basis_used",
+              "roth_conv_used",
+              "pretax_used",
+              "need",
+              "ordinary",
+              "deduction",
+              "fed_tax",
+              "penalty",
+              "total_tax",
+              "magi",
+              "fpl",
+              "cliff",
+              "pct_fpl",
+              "cliff_cross",
+              "sub_lost",
+              "tier",
+              "surcharge",
+              "bal_start",
+              "cash_end",
+              "taxable_end",
+              "roth_total_end",
+              "pretax_end",
+              "sepp_end"
+            ]
+          },
+          "description": "15 yearly rows, null when include_rows is false"
+        },
+        "scenarios": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Scenario key (scenario mode only)"
+              },
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Scenario label (scenario mode only)"
+              },
+              "sepp_available": {
+                "type": "boolean",
+                "description": "Whether SEPP is configured (scenario mode only)"
+              },
+              "all_in_cost": {
+                "type": "number",
+                "description": "Total tax plus subsidy lost (scenario mode only)"
+              },
+              "subsidy_kept": {
+                "type": "number",
+                "description": "Subsidy baseline minus subsidy lost (scenario mode only)"
+              },
+              "score": {
+                "type": "number",
+                "description": "After-tax wealth plus subsidy kept minus shortfall (scenario mode only)"
+              },
+              "subsidy_baseline": {
+                "type": "number",
+                "description": "Subsidy if MAGI stays under the cliff every ACA year"
+              },
+              "bridge_years": {
+                "type": "integer",
+                "description": "Years before age 59 1/2"
+              },
+              "bridge_tax": {
+                "type": "number",
+                "description": "Tax during the bridge"
+              },
+              "bridge_penalty": {
+                "type": "number",
+                "description": "Penalty during the bridge"
+              },
+              "bridge_subsidy_lost": {
+                "type": "number",
+                "description": "Subsidy lost during the bridge"
+              },
+              "bridge_cliff_years": {
+                "type": "integer",
+                "description": "Bridge years over the ACA cliff"
+              },
+              "bridge_shortfall": {
+                "type": "number",
+                "description": "Bridge shortfall"
+              },
+              "bridge_pretax_tapped": {
+                "type": "number",
+                "description": "401(k) tapped before 59 1/2"
+              },
+              "first_pretax_year": {
+                "type": "integer",
+                "description": "First year index that taps pre-tax money (0 if never)"
+              },
+              "total_withdrawn": {
+                "type": "number",
+                "description": "Total withdrawn over 15 years"
+              },
+              "total_add": {
+                "type": "number",
+                "description": "Total cash used"
+              },
+              "total_taxable": {
+                "type": "number",
+                "description": "Total taxable brokerage sold"
+              },
+              "total_ltcg": {
+                "type": "number",
+                "description": "Total long-term capital gain"
+              },
+              "total_roth_basis": {
+                "type": "number",
+                "description": "Total Roth basis used"
+              },
+              "total_roth_conv": {
+                "type": "number",
+                "description": "Total seasoned Roth conversion used"
+              },
+              "total_sepp": {
+                "type": "number",
+                "description": "Total SEPP distributions"
+              },
+              "total_pretax": {
+                "type": "number",
+                "description": "Total pre-tax withdrawals"
+              },
+              "total_conv": {
+                "type": "number",
+                "description": "Total Roth conversions"
+              },
+              "total_fed_tax": {
+                "type": "number",
+                "description": "Total federal tax"
+              },
+              "total_penalty": {
+                "type": "number",
+                "description": "Total 10% penalty"
+              },
+              "total_tax": {
+                "type": "number",
+                "description": "Total tax plus penalty"
+              },
+              "total_subsidy_lost": {
+                "type": "number",
+                "description": "Total subsidy lost"
+              },
+              "total_shortfall": {
+                "type": "number",
+                "description": "Total unmet spending"
+              },
+              "cliff_years": {
+                "type": "integer",
+                "description": "Total years over the ACA cliff"
+              },
+              "irmaa_tier_years": {
+                "type": "integer",
+                "description": "Years with an IRMAA tier above 0"
+              },
+              "first_year_tax": {
+                "type": "number",
+                "description": "Year 1 tax plus penalty"
+              },
+              "first_year_magi": {
+                "type": "number",
+                "description": "Year 1 MAGI"
+              },
+              "first_year_withdrawn": {
+                "type": "number",
+                "description": "Year 1 gross withdrawn"
+              },
+              "first_year_penalty": {
+                "type": "number",
+                "description": "Year 1 penalty"
+              },
+              "end_cash": {
+                "type": "number",
+                "description": "Ending cash after 15 years"
+              },
+              "end_taxable": {
+                "type": "number",
+                "description": "Ending taxable brokerage"
+              },
+              "end_basis": {
+                "type": "number",
+                "description": "Ending taxable basis"
+              },
+              "end_roth": {
+                "type": "number",
+                "description": "Ending Roth balance"
+              },
+              "end_pretax": {
+                "type": "number",
+                "description": "Ending pre-tax balance"
+              },
+              "end_sepp": {
+                "type": "number",
+                "description": "Ending SEPP balance"
+              },
+              "after_tax_wealth": {
+                "type": "number",
+                "description": "After-tax wealth after 15 years"
+              },
+              "deplete_cash": {
+                "type": "integer",
+                "description": "Year cash is depleted (0 if not)"
+              },
+              "deplete_taxable": {
+                "type": "integer",
+                "description": "Year taxable is depleted (0 if not)"
+              },
+              "deplete_roth_basis": {
+                "type": "integer",
+                "description": "Year Roth basis is depleted (0 if not)"
+              },
+              "deplete_roth_seasoned": {
+                "type": "integer",
+                "description": "Year seasoned Roth is depleted (0 if not)"
+              },
+              "deplete_pretax": {
+                "type": "integer",
+                "description": "Year pre-tax is depleted (0 if not)"
+              },
+              "deplete_sepp": {
+                "type": "integer",
+                "description": "Year SEPP is depleted (0 if not)"
+              }
+            },
+            "required": [
+              "bridge_years",
+              "bridge_tax",
+              "bridge_penalty",
+              "bridge_subsidy_lost",
+              "bridge_cliff_years",
+              "bridge_shortfall",
+              "bridge_pretax_tapped",
+              "first_pretax_year",
+              "total_withdrawn",
+              "total_fed_tax",
+              "total_penalty",
+              "total_tax",
+              "total_subsidy_lost",
+              "total_shortfall",
+              "cliff_years",
+              "irmaa_tier_years",
+              "first_year_tax",
+              "first_year_magi",
+              "first_year_withdrawn",
+              "first_year_penalty",
+              "end_cash",
+              "end_taxable",
+              "end_basis",
+              "end_roth",
+              "end_pretax",
+              "end_sepp",
+              "after_tax_wealth",
+              "deplete_cash",
+              "deplete_taxable",
+              "deplete_roth_basis",
+              "deplete_roth_seasoned",
+              "deplete_pretax",
+              "deplete_sepp"
+            ]
+          },
+          "description": "Four gross-withdrawal scenario summaries, null when include_scenarios is false",
+          "maxItems": 4
+        },
+        "rmd": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "rmd_age": {
+                  "type": "integer",
+                  "description": "RMD start age"
+                },
+                "start_year": {
+                  "type": "integer",
+                  "description": "First RMD year"
+                },
+                "balance_at_rmd": {
+                  "type": "number",
+                  "description": "Pre-tax balance at the RMD start"
+                },
+                "first_rmd": {
+                  "type": "number",
+                  "description": "First RMD"
+                },
+                "first_tax": {
+                  "type": "number",
+                  "description": "Tax on the first RMD"
+                },
+                "first_eff": {
+                  "type": "number",
+                  "description": "Effective rate on the first RMD"
+                },
+                "first_marginal": {
+                  "type": "number",
+                  "description": "Marginal rate on the first RMD"
+                },
+                "total_rmds": {
+                  "type": "number",
+                  "description": "Total RMDs over the projection"
+                },
+                "total_tax": {
+                  "type": "number",
+                  "description": "Total tax on RMDs"
+                },
+                "end_bal": {
+                  "type": "number",
+                  "description": "Ending pre-tax balance"
+                }
+              },
+              "required": [
+                "rmd_age",
+                "start_year",
+                "balance_at_rmd",
+                "first_rmd",
+                "first_tax",
+                "first_eff",
+                "first_marginal",
+                "total_rmds",
+                "total_tax",
+                "end_bal"
+              ]
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "description": "Calendar year"
+                  },
+                  "age": {
+                    "type": "integer",
+                    "description": "Age"
+                  },
+                  "divisor": {
+                    "type": "number",
+                    "description": "Uniform Lifetime Table divisor"
+                  },
+                  "start_bal": {
+                    "type": "number",
+                    "description": "Balance at the start of the RMD year"
+                  },
+                  "rmd": {
+                    "type": "number",
+                    "description": "Required minimum distribution"
+                  },
+                  "fed_tax": {
+                    "type": "number",
+                    "description": "Federal tax on the RMD"
+                  },
+                  "marginal": {
+                    "type": "number",
+                    "description": "Marginal rate"
+                  },
+                  "eff": {
+                    "type": "number",
+                    "description": "Effective rate on the RMD"
+                  },
+                  "end_bal": {
+                    "type": "number",
+                    "description": "Ending balance after the RMD and growth"
+                  }
+                },
+                "required": [
+                  "year",
+                  "age",
+                  "divisor",
+                  "start_bal",
+                  "rmd",
+                  "fed_tax",
+                  "marginal",
+                  "eff",
+                  "end_bal"
+                ]
+              },
+              "description": "RMD projection rows"
+            }
+          },
+          "required": [
+            "summary",
+            "rows"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "inputs",
+        "summary",
+        "rows",
+        "scenarios",
+        "rmd"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "result"
+  ],
+  "description": "Tool response envelope: official source metadata plus the deterministic result"
+}

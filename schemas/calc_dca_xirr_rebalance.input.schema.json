@@ -1,0 +1,146 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified preset to start from (A, B or C). Explicit fields override the preset.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "valuation_date": {
+      "type": "string",
+      "description": "Valuation date YYYY-MM-DD; months after it are excluded",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "default": "2026-12-31"
+    },
+    "monthly": {
+      "type": "number",
+      "description": "Contribution on the 1st of each month",
+      "minimum": 0,
+      "default": 1500
+    },
+    "start_month": {
+      "type": "string",
+      "description": "First contribution month YYYY-MM within 2017-01 to 2026-12",
+      "pattern": "^\\d{4}-\\d{2}$",
+      "default": "2024-01"
+    },
+    "n_months": {
+      "type": "integer",
+      "description": "Number of monthly contributions",
+      "minimum": 0,
+      "maximum": 120,
+      "default": 36
+    },
+    "ledger": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "Month YYYY-MM within 2017-01 to 2026-12",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Contribution amount",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "month",
+          "amount"
+        ]
+      },
+      "description": "Optional explicit monthly contributions; replaces monthly, start_month and n_months."
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Fund ticker, up to 12 characters",
+            "maxLength": 12
+          },
+          "value": {
+            "type": "number",
+            "description": "Current value",
+            "minimum": 0
+          },
+          "target": {
+            "type": "number",
+            "description": "Target weight as a fraction (0.60 = 60%)",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "ticker",
+          "value",
+          "target"
+        ]
+      },
+      "description": "Holdings, up to 4 entries; missing entries are zero",
+      "maxItems": 4
+    },
+    "benchmark": {
+      "type": "string",
+      "description": "Benchmark label",
+      "enum": [
+        "VOO · S&P 500",
+        "VTI · US total market",
+        "VXUS · Intl developed",
+        "3-Fund 60/30/10",
+        "Custom"
+      ],
+      "default": "VOO · S&P 500"
+    },
+    "benchmark_return": {
+      "type": "number",
+      "description": "Assumed constant annual total return for the benchmark shadow",
+      "minimum": -0.5,
+      "maximum": 1,
+      "default": 0.08
+    },
+    "band_pp": {
+      "type": "number",
+      "description": "Rebalance drift band in percentage points",
+      "minimum": 0.1,
+      "maximum": 100,
+      "default": 5.0
+    },
+    "next_contribution": {
+      "type": "number",
+      "description": "Next contribution amount to allocate without selling",
+      "minimum": 0,
+      "default": 1500
+    },
+    "include_rows": {
+      "type": "boolean",
+      "description": "Include the 120-month contribution ledger",
+      "default": false
+    },
+    "include_path": {
+      "type": "boolean",
+      "description": "Include the 24-month drift path",
+      "default": false
+    }
+  },
+  "description": "DCA, benchmark and rebalance inputs. Any field may be omitted; the defaults reproduce verified Persona A (shipped default: 3-Fund steady, $1,500/mo, 36 months)."
+}

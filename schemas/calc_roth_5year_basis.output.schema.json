@@ -1,0 +1,767 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "description": "Publisher brand",
+          "enum": [
+            "ClearLabel Labs"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact address",
+          "enum": [
+            "medireply.team@gmail.com"
+          ]
+        },
+        "engine": {
+          "type": "string",
+          "description": "Server name",
+          "enum": [
+            "us-fire-tax-mcp"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Package version"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Tool name"
+        },
+        "tax_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Tax year or valuation year used for the official tables; null if not applicable"
+        },
+        "basis": {
+          "type": "string",
+          "description": "official when every figure is official; official_plus_projected when projected fields exist",
+          "enum": [
+            "official",
+            "official_plus_projected"
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable citation id"
+              },
+              "authority": {
+                "type": "string",
+                "description": "Issuing body, for example IRS, CMS, HHS, IRC"
+              },
+              "reference": {
+                "type": "string",
+                "description": "Full citation text"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Verified URL or null"
+              }
+            },
+            "required": [
+              "id",
+              "authority",
+              "reference",
+              "url"
+            ]
+          },
+          "description": "Official sources that back the calculation",
+          "minItems": 1
+        },
+        "projected_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields that are projected, not official; empty when none"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Model assumptions and limits"
+        },
+        "disclaimer": {
+          "type": "string",
+          "description": "Plain-language disclaimer"
+        },
+        "pro_workbook": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Pro workbook name"
+            },
+            "price_usd": {
+              "type": "integer",
+              "description": "One-time Gumroad price in USD",
+              "minimum": 0
+            },
+            "bundle_price_usd": {
+              "type": "integer",
+              "description": "Five-workbook bundle price in USD",
+              "minimum": 0
+            },
+            "bundle_note": {
+              "type": "string",
+              "description": "Short bundle description"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL once published, otherwise null"
+            }
+          },
+          "required": [
+            "title",
+            "price_usd",
+            "bundle_price_usd",
+            "bundle_note",
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "brand",
+        "contact",
+        "engine",
+        "version",
+        "tool",
+        "tax_year",
+        "basis",
+        "citations",
+        "projected_fields",
+        "assumptions",
+        "disclaimer",
+        "pro_workbook"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tax_year": {
+              "type": "integer",
+              "description": "Analysis year"
+            },
+            "birth_year": {
+              "type": "integer",
+              "description": "Birth year"
+            },
+            "birth_month": {
+              "type": "integer",
+              "description": "Birth month"
+            },
+            "age": {
+              "type": "integer",
+              "description": "Age in the analysis year"
+            },
+            "y595": {
+              "type": "integer",
+              "description": "Calendar year the taxpayer turns 59 1/2"
+            },
+            "first_roth_year": {
+              "type": "integer",
+              "description": "First tax year any Roth contribution was made (0 if none)"
+            },
+            "clock_year": {
+              "type": "integer",
+              "description": "Year the earnings 5-year clock completes (0 if no Roth activity)"
+            },
+            "qual_from": {
+              "type": "integer",
+              "description": "First year a qualified distribution is possible"
+            },
+            "clock_met": {
+              "type": "boolean",
+              "description": "Earnings 5-year clock is met by the analysis year"
+            },
+            "qualified_now": {
+              "type": "boolean",
+              "description": "Qualified distribution (clock and age 59 1/2) achieved"
+            },
+            "earnings_qualified_now": {
+              "type": "boolean",
+              "description": "Same as qualified_now"
+            },
+            "balance": {
+              "type": "number",
+              "description": "Roth balance entered"
+            },
+            "earnings_pool": {
+              "type": "number",
+              "description": "Remaining earnings pool"
+            },
+            "regular_rem": {
+              "type": "number",
+              "description": "Regular contribution basis remaining"
+            },
+            "conv_rem_tax": {
+              "type": "number",
+              "description": "Remaining taxable conversion principal"
+            },
+            "conv_rem_non": {
+              "type": "number",
+              "description": "Remaining nontaxable conversion principal"
+            },
+            "conv_rem_total": {
+              "type": "number",
+              "description": "Remaining conversion principal"
+            },
+            "basis_rem": {
+              "type": "number",
+              "description": "Total remaining basis"
+            },
+            "age_ok": {
+              "type": "boolean",
+              "description": "Age 59 1/2 reached"
+            },
+            "matured_conv": {
+              "type": "number",
+              "description": "Matured conversion principal"
+            },
+            "nontax_avail": {
+              "type": "number",
+              "description": "Nontaxable conversion basis available now"
+            },
+            "age595_avail": {
+              "type": "number",
+              "description": "Conversion principal available because age 59 1/2 is reached"
+            },
+            "avail_conv": {
+              "type": "number",
+              "description": "All conversion principal available now"
+            },
+            "locked_conv": {
+              "type": "number",
+              "description": "Conversion principal locked by a 5-year clock"
+            },
+            "available_now": {
+              "type": "number",
+              "description": "Amount available now with $0 tax and $0 penalty"
+            },
+            "upcoming": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "description": "Conversion year"
+                  },
+                  "unlock_year": {
+                    "type": "integer",
+                    "description": "Year the lot unlocks"
+                  },
+                  "unlock_date": {
+                    "type": "string",
+                    "description": "Unlock date, for example Jan 1, 2028"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "Locked amount"
+                  },
+                  "taxable": {
+                    "type": "number",
+                    "description": "Taxable portion"
+                  }
+                },
+                "required": [
+                  "year",
+                  "unlock_year",
+                  "unlock_date",
+                  "amount",
+                  "taxable"
+                ]
+              },
+              "description": "Locked conversions ordered by unlock year"
+            },
+            "next_unlock": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "description": "Conversion year"
+                },
+                "unlock_year": {
+                  "type": "integer",
+                  "description": "Year the lot unlocks"
+                },
+                "unlock_date": {
+                  "type": "string",
+                  "description": "Unlock date, for example Jan 1, 2028"
+                },
+                "amount": {
+                  "type": "number",
+                  "description": "Locked amount"
+                },
+                "taxable": {
+                  "type": "number",
+                  "description": "Taxable portion"
+                }
+              },
+              "required": [
+                "year",
+                "unlock_year",
+                "unlock_date",
+                "amount",
+                "taxable"
+              ],
+              "description": "Next locked lot or null"
+            },
+            "lots": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "description": "Conversion year"
+                  },
+                  "taxable": {
+                    "type": "number",
+                    "description": "Taxable portion of the conversion"
+                  },
+                  "non": {
+                    "type": "number",
+                    "description": "Nontaxable portion of the conversion"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "Total conversion amount"
+                  },
+                  "cons": {
+                    "type": "number",
+                    "description": "Conversion principal consumed by withdrawals to date"
+                  },
+                  "rem_total": {
+                    "type": "number",
+                    "description": "Remaining conversion principal"
+                  },
+                  "rem_tax": {
+                    "type": "number",
+                    "description": "Remaining taxable portion subject to recapture"
+                  },
+                  "rem_non": {
+                    "type": "number",
+                    "description": "Remaining nontaxable portion"
+                  },
+                  "matured": {
+                    "type": "boolean",
+                    "description": "5-year conversion clock is complete"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Matured, Available now, Locked, Used, Planned or 59 1/2 no penalty"
+                  },
+                  "avail": {
+                    "type": "number",
+                    "description": "Amount available with no tax and no penalty"
+                  },
+                  "locked": {
+                    "type": "boolean",
+                    "description": "Blocked by the FIFO ordering rule until maturity"
+                  },
+                  "unlock_year": {
+                    "type": "integer",
+                    "description": "Year the 5-year clock completes"
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "description": "First day of the 5-year period"
+                  },
+                  "period_end": {
+                    "type": "string",
+                    "description": "Last day of the 5-year period"
+                  },
+                  "unlock_date": {
+                    "type": "string",
+                    "description": "First date the lot is penalty-free"
+                  },
+                  "penalty_if_cashed_now": {
+                    "type": "number",
+                    "description": "10% penalty if cashed today"
+                  }
+                },
+                "required": [
+                  "year",
+                  "taxable",
+                  "non",
+                  "size",
+                  "cons",
+                  "rem_total",
+                  "rem_tax",
+                  "rem_non",
+                  "matured",
+                  "status",
+                  "avail",
+                  "locked",
+                  "unlock_year",
+                  "period_start",
+                  "period_end",
+                  "unlock_date",
+                  "penalty_if_cashed_now"
+                ]
+              },
+              "description": "Per-conversion lots with status and unlock dates"
+            },
+            "ledger_penalty": {
+              "type": "number",
+              "description": "Total 10% penalty booked in the ledger"
+            },
+            "ledger_earn_taxable": {
+              "type": "number",
+              "description": "Total taxable earnings withdrawn in the ledger"
+            },
+            "K": {
+              "type": "number",
+              "description": "Conversion principal consumed to date"
+            }
+          },
+          "required": [
+            "tax_year",
+            "birth_year",
+            "birth_month",
+            "age",
+            "y595",
+            "first_roth_year",
+            "clock_year",
+            "qual_from",
+            "clock_met",
+            "qualified_now",
+            "earnings_qualified_now",
+            "balance",
+            "earnings_pool",
+            "regular_rem",
+            "conv_rem_tax",
+            "conv_rem_non",
+            "conv_rem_total",
+            "basis_rem",
+            "age_ok",
+            "matured_conv",
+            "nontax_avail",
+            "age595_avail",
+            "avail_conv",
+            "locked_conv",
+            "available_now",
+            "upcoming",
+            "next_unlock",
+            "lots",
+            "ledger_penalty",
+            "ledger_earn_taxable",
+            "K"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Plain-language one-line verdict"
+        },
+        "simulation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "Withdrawal amount tested"
+            },
+            "exception": {
+              "type": "string",
+              "description": "Penalty exception used"
+            },
+            "from_regular": {
+              "type": "number",
+              "description": "From regular contributions"
+            },
+            "from_conv_matured": {
+              "type": "number",
+              "description": "Taxable conversion portion withdrawn after maturity"
+            },
+            "from_conv_locked": {
+              "type": "number",
+              "description": "Taxable conversion portion withdrawn inside the 5-year clock"
+            },
+            "from_conv_non": {
+              "type": "number",
+              "description": "Nontaxable conversion portion withdrawn"
+            },
+            "from_earnings": {
+              "type": "number",
+              "description": "From earnings"
+            },
+            "shortfall": {
+              "type": "number",
+              "description": "Amount beyond the Roth balance"
+            },
+            "qualified_earnings": {
+              "type": "number",
+              "description": "Earnings withdrawn tax-free"
+            },
+            "earnings_taxable": {
+              "type": "number",
+              "description": "Earnings withdrawn that are taxable"
+            },
+            "penalty_base": {
+              "type": "number",
+              "description": "Amount exposed to the 10% penalty before exceptions"
+            },
+            "exception_cap": {
+              "type": "number",
+              "description": "Exception cap applied"
+            },
+            "penalty_base_after": {
+              "type": "number",
+              "description": "Penalty base after the exception cap"
+            },
+            "penalty": {
+              "type": "number",
+              "description": "10% additional tax"
+            },
+            "income_tax": {
+              "type": "number",
+              "description": "Income tax on taxable earnings"
+            },
+            "total_cost": {
+              "type": "number",
+              "description": "Penalty plus income tax"
+            },
+            "net": {
+              "type": "number",
+              "description": "Amount kept after cost"
+            },
+            "cost_pct": {
+              "type": "number",
+              "description": "Total cost divided by amount"
+            },
+            "max_zero_cost": {
+              "type": "number",
+              "description": "Largest zero-cost withdrawal available now"
+            },
+            "age_ok": {
+              "type": "boolean",
+              "description": "Age 59 1/2 reached"
+            },
+            "clock_met": {
+              "type": "boolean",
+              "description": "Earnings clock met"
+            },
+            "tax_free": {
+              "type": "number",
+              "description": "Tax-free and penalty-free portion of the withdrawal"
+            }
+          },
+          "required": [
+            "amount",
+            "exception",
+            "from_regular",
+            "from_conv_matured",
+            "from_conv_locked",
+            "from_conv_non",
+            "from_earnings",
+            "shortfall",
+            "qualified_earnings",
+            "earnings_taxable",
+            "penalty_base",
+            "exception_cap",
+            "penalty_base_after",
+            "penalty",
+            "income_tax",
+            "total_cost",
+            "net",
+            "cost_pct",
+            "max_zero_cost",
+            "age_ok",
+            "clock_met",
+            "tax_free"
+          ],
+          "description": "Withdrawal simulation result or null when not requested"
+        },
+        "rows": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "integer",
+                "description": "Tax year"
+              },
+              "age": {
+                "type": "integer",
+                "description": "Age in that year"
+              },
+              "regular": {
+                "type": "number",
+                "description": "Regular contributions plus Roth 401(k) rollover"
+              },
+              "conv_tax": {
+                "type": "number",
+                "description": "Taxable conversions"
+              },
+              "conv_non": {
+                "type": "number",
+                "description": "Nontaxable conversions"
+              },
+              "withdrawal": {
+                "type": "number",
+                "description": "Withdrawals"
+              },
+              "cum_regular": {
+                "type": "number",
+                "description": "Cumulative regular contributions"
+              },
+              "cum_conv": {
+                "type": "number",
+                "description": "Cumulative conversions"
+              },
+              "cum_withdraw": {
+                "type": "number",
+                "description": "Cumulative withdrawals"
+              },
+              "reg_used": {
+                "type": "number",
+                "description": "Regular contributions consumed"
+              },
+              "reg_rem": {
+                "type": "number",
+                "description": "Regular contributions remaining"
+              },
+              "K": {
+                "type": "number",
+                "description": "Conversion principal consumed (FIFO)"
+              },
+              "from_regular": {
+                "type": "number",
+                "description": "Withdrawal taken from regular contributions"
+              },
+              "from_conv": {
+                "type": "number",
+                "description": "Withdrawal taken from conversions"
+              },
+              "from_conv_tax_matured": {
+                "type": "number",
+                "description": "Taxable conversion portion withdrawn after maturity"
+              },
+              "from_conv_tax_young": {
+                "type": "number",
+                "description": "Taxable conversion portion withdrawn inside the 5-year clock"
+              },
+              "from_conv_non": {
+                "type": "number",
+                "description": "Nontaxable conversion portion withdrawn"
+              },
+              "from_earnings": {
+                "type": "number",
+                "description": "Withdrawal taken from earnings"
+              },
+              "penalty_conv": {
+                "type": "number",
+                "description": "10% penalty on conversion recapture"
+              },
+              "earnings_taxable": {
+                "type": "number",
+                "description": "Taxable earnings withdrawn"
+              },
+              "penalty_earn": {
+                "type": "number",
+                "description": "10% penalty on earnings"
+              },
+              "total_penalty": {
+                "type": "number",
+                "description": "Total 10% penalty for the year"
+              },
+              "qualified": {
+                "type": "boolean",
+                "description": "Qualified distribution for earnings"
+              },
+              "conv_rem_tax": {
+                "type": "number",
+                "description": "Remaining taxable conversion principal"
+              },
+              "conv_rem_non": {
+                "type": "number",
+                "description": "Remaining nontaxable conversion principal"
+              },
+              "conv_rem_total": {
+                "type": "number",
+                "description": "Remaining conversion principal"
+              },
+              "basis_rem": {
+                "type": "number",
+                "description": "Remaining basis"
+              }
+            },
+            "required": [
+              "year",
+              "age",
+              "regular",
+              "conv_tax",
+              "conv_non",
+              "withdrawal",
+              "reg_used",
+              "reg_rem",
+              "K",
+              "from_regular",
+              "from_conv",
+              "from_earnings",
+              "penalty_conv",
+              "earnings_taxable",
+              "total_penalty",
+              "qualified",
+              "basis_rem"
+            ]
+          },
+          "description": "40 yearly ordering-rule rows, null when include_rows is false"
+        }
+      },
+      "required": [
+        "analysis",
+        "verdict",
+        "simulation",
+        "rows"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "result"
+  ],
+  "description": "Tool response envelope: official source metadata plus the deterministic result"
+}

@@ -1,0 +1,176 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified preset ledger and profile (A, B or C). Omitted profile or ledger fields use the preset.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tax_year": {
+          "type": "integer",
+          "description": "Analysis year, 1998 to 2037",
+          "minimum": 1998,
+          "maximum": 2037,
+          "default": 2027
+        },
+        "birth_year": {
+          "type": "integer",
+          "description": "Birth year",
+          "minimum": 1930,
+          "maximum": 2015,
+          "default": 1976
+        },
+        "birth_month": {
+          "type": "integer",
+          "description": "Birth month, 1 to 12 (decides the 59 1/2 calendar year)",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 9
+        },
+        "roth_balance": {
+          "type": "number",
+          "description": "Total Roth IRA balance at December 31 of the analysis year",
+          "minimum": 0,
+          "default": 520000
+        },
+        "marginal_rate": {
+          "type": "number",
+          "description": "Marginal tax rate applied to taxable earnings",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.22
+        }
+      },
+      "description": "Taxpayer profile. May be omitted when a persona is given."
+    },
+    "ledger": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "type": "integer",
+            "description": "Tax year, 1998 to 2037",
+            "minimum": 1998,
+            "maximum": 2037
+          },
+          "regular": {
+            "type": "number",
+            "description": "Regular Roth IRA contributions",
+            "minimum": 0,
+            "default": 0
+          },
+          "conv_tax": {
+            "type": "number",
+            "description": "Taxable Roth conversions (included in income)",
+            "minimum": 0,
+            "default": 0
+          },
+          "conv_non": {
+            "type": "number",
+            "description": "Nontaxable Roth conversions (backdoor after-tax basis)",
+            "minimum": 0,
+            "default": 0
+          },
+          "roll401k": {
+            "type": "number",
+            "description": "Designated Roth 401(k) rollovers to a Roth IRA",
+            "minimum": 0,
+            "default": 0
+          },
+          "withdrawal": {
+            "type": "number",
+            "description": "Roth IRA withdrawals",
+            "minimum": 0,
+            "default": 0
+          }
+        },
+        "required": [
+          "year"
+        ],
+        "description": "One year of Roth activity"
+      },
+      "description": "Roth activity by year. Replaces the persona ledger when supplied."
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Extra withdrawal amount to test",
+          "minimum": 0
+        },
+        "exception": {
+          "type": "string",
+          "description": "Penalty exception",
+          "enum": [
+            "None",
+            "Disability",
+            "First-time homebuyer",
+            "SEPP (72(t))",
+            "Medical expenses > 7.5% AGI",
+            "Unemployed health insurance",
+            "Higher education",
+            "IRS levy",
+            "Qualified reservist",
+            "Terminal illness",
+            "Birth or adoption",
+            "Domestic abuse victim",
+            "Emergency personal expense",
+            "Disaster recovery"
+          ],
+          "default": "None"
+        },
+        "fthb_used": {
+          "type": "number",
+          "description": "First-time homebuyer $10,000 lifetime cap already used",
+          "minimum": 0,
+          "default": 0
+        },
+        "birth_used": {
+          "type": "number",
+          "description": "Birth or adoption $5,000 cap already used",
+          "minimum": 0,
+          "default": 0
+        },
+        "marginal": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Marginal rate for taxable earnings on this withdrawal (defaults to profile rate)",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "description": "Optional single withdrawal simulation"
+    },
+    "include_rows": {
+      "type": "boolean",
+      "description": "Include the 40 yearly ordering-rule rows",
+      "default": false
+    }
+  },
+  "description": "Roth Basis and 5-Year Clock inputs. Any field may be omitted; the defaults reproduce verified Persona B (shipped default: age 51, conversion ladder)."
+}

@@ -1,0 +1,7 @@
+{
+  "tool": "calc_dca_xirr_rebalance",
+  "arguments": {
+    "include_path": true
+  },
+  "note": "Shipped default Persona A: XIRR 5.49% vs 8.00% benchmark, next $1,500 restores the band."
+}

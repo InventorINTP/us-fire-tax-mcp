@@ -1,0 +1,146 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified preset to start from (A, B or C). Explicit fields override the preset.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "year": {
+      "type": "integer",
+      "description": "Tax year: 2026 or 2027 official tables",
+      "default": 2027,
+      "enum": [
+        2026,
+        2027
+      ]
+    },
+    "filing": {
+      "type": "string",
+      "description": "Filing status",
+      "enum": [
+        "single",
+        "mfj"
+      ],
+      "default": "mfj"
+    },
+    "age": {
+      "type": "integer",
+      "description": "Age at the end of the tax year",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 50
+    },
+    "pretax": {
+      "type": "number",
+      "description": "Pre-tax IRA and 401(k) balance available for conversion",
+      "minimum": 0,
+      "default": 1200000
+    },
+    "ordinary": {
+      "type": "number",
+      "description": "Other ordinary taxable income before the conversion",
+      "minimum": 0,
+      "default": 20000
+    },
+    "pref": {
+      "type": "number",
+      "description": "Preferentially taxed income: long-term gains plus qualified dividends",
+      "minimum": 0,
+      "default": 10000
+    },
+    "target": {
+      "type": "integer",
+      "description": "Target bracket ceiling to fill: top of the 10, 12, 22 or 24 percent bracket",
+      "default": 12,
+      "enum": [
+        10,
+        12,
+        22,
+        24
+      ]
+    },
+    "hh": {
+      "type": "integer",
+      "description": "Household size for the FPL calculation",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 2
+    },
+    "medicare": {
+      "type": "integer",
+      "description": "Medicare age assumed by the model",
+      "minimum": 55,
+      "maximum": 80,
+      "default": 65
+    },
+    "aca_on": {
+      "type": "boolean",
+      "description": "True when an ACA Marketplace plan with a premium tax credit is active",
+      "default": true
+    },
+    "subsidy": {
+      "type": "number",
+      "description": "Annual premium tax credit at risk if the MAGI cliff is crossed",
+      "minimum": 0,
+      "default": 14000
+    },
+    "tax_exempt": {
+      "type": "number",
+      "description": "Tax-exempt interest that enters MAGI but not taxable income",
+      "minimum": 0,
+      "default": 0
+    },
+    "idx": {
+      "type": "number",
+      "description": "Annual indexation rate used to project IRMAA thresholds",
+      "minimum": 0,
+      "maximum": 0.2,
+      "default": 0.025
+    },
+    "region": {
+      "type": "number",
+      "description": "FPL regional multiplier (Alaska and Hawaii are above 1.0)",
+      "minimum": 0.5,
+      "maximum": 3,
+      "default": 1.0
+    },
+    "custom": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Optional explicit conversion amount, capped at the bracket room; null uses the safe amount",
+      "minimum": 0
+    },
+    "include_ladder": {
+      "type": "boolean",
+      "description": "Include an illustrative constant-conversion ladder projection",
+      "default": false
+    },
+    "ladder_years": {
+      "type": "integer",
+      "description": "Number of years in the ladder projection",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 10
+    },
+    "growth": {
+      "type": "number",
+      "description": "Annual growth rate of the pre-tax balance in the ladder projection",
+      "minimum": -0.5,
+      "maximum": 0.5,
+      "default": 0.06
+    }
+  },
+  "description": "Roth conversion inputs. Any field may be omitted; the defaults reproduce verified Persona A (age 50, MFJ, ACA cliff)."
+}

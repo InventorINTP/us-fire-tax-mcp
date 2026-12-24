@@ -1,0 +1,5 @@
+{
+  "tool": "calc_roth_conversion_ladder",
+  "arguments": {},
+  "note": "Defaults: verified Persona A (age 50, MFJ, ACA cliff)."
+}

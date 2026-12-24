@@ -1,0 +1,8 @@
+{
+  "tool": "calc_roth_5year_basis",
+  "arguments": {
+    "persona": "A",
+    "include_rows": true
+  },
+  "note": "Persona A backdoor saver: $88,500 available now with $0 tax and $0 penalty."
+}

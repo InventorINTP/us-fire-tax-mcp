@@ -1,0 +1,134 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified preset to start from (A, B or C). Explicit fields override the preset.",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        null
+      ]
+    },
+    "year": {
+      "type": "integer",
+      "description": "Tax year: 2026 or 2027 IRS limits",
+      "default": 2027,
+      "enum": [
+        2026,
+        2027
+      ]
+    },
+    "age": {
+      "type": "integer",
+      "description": "Age at the end of the tax year (drives catch-up)",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 45
+    },
+    "salary": {
+      "type": "number",
+      "description": "Annual base salary",
+      "minimum": 0,
+      "maximum": 10000000,
+      "default": 156000
+    },
+    "pay_freq": {
+      "type": "integer",
+      "description": "Paychecks per year: 52 weekly, 26 bi-weekly, 24 semi-monthly, 12 monthly",
+      "default": 26,
+      "enum": [
+        52,
+        26,
+        24,
+        12
+      ]
+    },
+    "periods_remaining": {
+      "type": "integer",
+      "description": "Pay periods left in the year including the next one",
+      "minimum": 0,
+      "maximum": 52,
+      "default": 26
+    },
+    "ytd_elective": {
+      "type": "number",
+      "description": "Year-to-date employee elective deferrals",
+      "minimum": 0,
+      "default": 0
+    },
+    "ytd_match": {
+      "type": "number",
+      "description": "Year-to-date employer matching contributions",
+      "minimum": 0,
+      "default": 0
+    },
+    "ytd_nonelective": {
+      "type": "number",
+      "description": "Year-to-date nonelective employer contributions",
+      "minimum": 0,
+      "default": 0
+    },
+    "ytd_after_tax": {
+      "type": "number",
+      "description": "Year-to-date after-tax (Mega Backdoor) contributions",
+      "minimum": 0,
+      "default": 0
+    },
+    "match_rate": {
+      "type": "number",
+      "description": "Employer match percent of each deferred dollar",
+      "minimum": 0,
+      "maximum": 300,
+      "default": 100
+    },
+    "match_cap": {
+      "type": "number",
+      "description": "Match cap as percent of each paycheck gross",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 5
+    },
+    "true_up": {
+      "type": "boolean",
+      "description": "True when the plan has a true-up so no match is lost",
+      "default": false
+    },
+    "bonus_count": {
+      "type": "integer",
+      "description": "Number of bonuses spread across the remaining paychecks",
+      "minimum": 0,
+      "maximum": 52,
+      "default": 0
+    },
+    "bonus_amount": {
+      "type": "number",
+      "description": "Amount of each bonus",
+      "minimum": 0,
+      "default": 0
+    },
+    "bonus_eligible": {
+      "type": "boolean",
+      "description": "True when bonuses are eligible for deferrals and match",
+      "default": true
+    },
+    "step": {
+      "type": "number",
+      "description": "Payroll deferral percent increment (for example 1.0, 0.25 or 0.01)",
+      "minimum": 0.01,
+      "maximum": 100,
+      "default": 1.0
+    },
+    "include_rows": {
+      "type": "boolean",
+      "description": "Include the per-paycheck schedule",
+      "default": true
+    }
+  },
+  "description": "Paycheck planner inputs. Any field may be omitted; the defaults reproduce the shipped default scenario (age 45, $156k bi-weekly, 100% match up to 5%)."
+}
