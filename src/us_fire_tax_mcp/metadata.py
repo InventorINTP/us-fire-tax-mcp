@@ -20,6 +20,8 @@ DISCLAIMER = (
 
 BUNDLE_PRICE_USD = 49
 BUNDLE_NOTE = "All five ClearLabel Labs US FIRE Pro workbooks are bundled at $49."
+GUMROAD_UTM = "utm_source=github&utm_medium=mcp&utm_campaign=fire_launch"
+BUNDLE_URL = "https://yooniverse418.gumroad.com/l/us-fire-tax-wealth-suite-bundle?" + GUMROAD_UTM
 
 
 def _c(cid: str, authority: str, reference: str, url: str | None = None) -> dict:
@@ -157,7 +159,7 @@ TOOL_META = {
             "IRMAA thresholds for premium years after 2027 are scaled from the 2027 CMS table by the indexation rate; surcharge amounts stay at 2027 levels.",
         ],
         pro=dict(title="Roth Conversion Ladder Optimizer Pro (Excel workbook, 6 tabs)", price_usd=24,
-                 url="https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro"),
+                 url="https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?" + GUMROAD_UTM),
     ),
     "calc_401k_paycheck_plan": dict(
         basis="official",
@@ -171,7 +173,7 @@ TOOL_META = {
         ],
         default_assumptions=[],
         pro=dict(title="401(k) & Mega Backdoor Max-Out Paycheck Planner Pro (Excel workbook, 6 tabs)", price_usd=19,
-                 url="https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro"),
+                 url="https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro?" + GUMROAD_UTM),
     ),
     "calc_fire_bridge_sequence": dict(
         basis="official_plus_projected",
@@ -188,7 +190,7 @@ TOOL_META = {
             "IRMAA thresholds for premium years after 2027 are projected from the 2027 CMS table; surcharge amounts stay at 2027 levels.",
         ],
         pro=dict(title="FIRE Bridge Withdrawal Sequencer Pro (Excel workbook, 8 tabs)", price_usd=24,
-                 url="https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro"),
+                 url="https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro?" + GUMROAD_UTM),
     ),
     "calc_roth_5year_basis": dict(
         basis="official",
@@ -204,7 +206,7 @@ TOOL_META = {
         ],
         default_assumptions=[],
         pro=dict(title="Roth Basis & 5-Year Clock Ledger Pro (Excel workbook, 8 tabs + helper lots)", price_usd=19,
-                 url=None),
+                 url="https://yooniverse418.gumroad.com/l/roth-basis-5year-clock-ledger-pro?" + GUMROAD_UTM),
     ),
     "calc_dca_xirr_rebalance": dict(
         basis="official",
@@ -217,7 +219,7 @@ TOOL_META = {
         ],
         default_assumptions=[],
         pro=dict(title="DCA Actual-Return vs Benchmark & Rebalance Sheet Pro (Excel workbook, 8 tabs)", price_usd=19,
-                 url=None),
+                 url="https://yooniverse418.gumroad.com/l/dca-benchmark-rebalance-pro?" + GUMROAD_UTM),
     ),
 }
 
@@ -249,6 +251,7 @@ def build_meta(tool: str, tax_year: int | None, projected_fields: list[str] | No
             "price_usd": pro["price_usd"],
             "bundle_price_usd": BUNDLE_PRICE_USD,
             "bundle_note": BUNDLE_NOTE,
+            "bundle_url": BUNDLE_URL,
             "url": pro["url"],
         },
     }

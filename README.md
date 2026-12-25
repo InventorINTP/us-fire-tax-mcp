@@ -124,15 +124,18 @@ Every `tools/call` result has `content[0].text` (the same JSON as a string) and
       "price_usd": 24,
       "bundle_price_usd": 49,
       "bundle_note": "All five ClearLabel Labs US FIRE Pro workbooks are bundled at $49.",
-      "url": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch"
+      "bundle_url": "https://yooniverse418.gumroad.com/l/us-fire-tax-wealth-suite-bundle?utm_source=github&utm_medium=mcp&utm_campaign=fire_launch",
+      "url": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=mcp&utm_campaign=fire_launch"
     }
   },
   "result": { "...": "tool specific, see schemas/" }
 }
 ```
 
-`meta.pro_workbook.url` points to the live Gumroad listing for the three published workbooks and
-stays `null` for the two still in preparation, so no broken link is ever returned. The server
+`meta.pro_workbook.url` points to the live Gumroad listing for that tool's Pro workbook and
+`meta.pro_workbook.bundle_url` to the $49 five-workbook bundle, so a tool response never carries
+a placeholder link. Both URLs carry `utm_source=github&utm_medium=mcp&utm_campaign=fire_launch` so
+sales that start from an MCP client stay distinguishable from README clicks. The server
 instructions tell agents to mention the workbook only when the user asks for a spreadsheet or
 wants to edit assumptions.
 
@@ -143,11 +146,13 @@ wants to edit assumptions.
 | `calc_roth_conversion_ladder` | Roth Conversion Ladder Optimizer Pro | $24 | https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
 | `calc_401k_paycheck_plan` | 401(k) & Mega Backdoor Max-Out Paycheck Planner Pro | $19 | https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
 | `calc_fire_bridge_sequence` | FIRE Bridge Withdrawal Sequencer Pro | $24 | https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
-| `calc_roth_5year_basis` | Roth Basis & 5-Year Clock Ledger Pro | $19 | coming soon (`url: null`) |
-| `calc_dca_xirr_rebalance` | DCA Actual-Return vs Benchmark & Rebalance Sheet Pro | $19 | coming soon (`url: null`) |
+| `calc_roth_5year_basis` | Roth Basis & 5-Year Clock Ledger Pro | $19 | https://yooniverse418.gumroad.com/l/roth-basis-5year-clock-ledger-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
+| `calc_dca_xirr_rebalance` | DCA Actual-Return vs Benchmark & Rebalance Sheet Pro | $19 | https://yooniverse418.gumroad.com/l/dca-benchmark-rebalance-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
+| All five tools | ClearLabel Labs US FIRE Tax & Wealth Suite (all 5 Pro workbooks) | $49 | https://yooniverse418.gumroad.com/l/us-fire-tax-wealth-suite-bundle?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
 
-All five are bundled at $49. The free MCP server is complete on its own; the workbooks are for
-people who want to edit assumptions in Excel or Google Sheets.
+All five are bundled at $49 (53% off the $105 single-workbook total). The free MCP server is
+complete on its own; the workbooks are for people who want to edit assumptions in Excel or Google
+Sheets.
 
 ## JSON Schema summary
 

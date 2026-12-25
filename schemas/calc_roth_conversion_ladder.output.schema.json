@@ -126,6 +126,13 @@
               "type": "string",
               "description": "Short bundle description"
             },
+            "bundle_url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Gumroad URL for the five-workbook bundle, or null when unavailable"
+            },
             "url": {
               "type": [
                 "string",
@@ -139,6 +146,7 @@
             "price_usd",
             "bundle_price_usd",
             "bundle_note",
+            "bundle_url",
             "url"
           ]
         }

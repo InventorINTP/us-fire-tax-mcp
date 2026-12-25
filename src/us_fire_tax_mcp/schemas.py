@@ -82,8 +82,9 @@ PRO_WORKBOOK_SCHEMA = _obj({
     "price_usd": _int("One-time Gumroad price in USD", 0),
     "bundle_price_usd": _int("Five-workbook bundle price in USD", 0),
     "bundle_note": _str("Short bundle description"),
+    "bundle_url": _str("Gumroad URL for the five-workbook bundle, or null when unavailable", nullable=True),
     "url": _str("Gumroad URL once published, otherwise null", nullable=True),
-}, required=["title", "price_usd", "bundle_price_usd", "bundle_note", "url"])
+}, required=["title", "price_usd", "bundle_price_usd", "bundle_note", "bundle_url", "url"])
 
 META_SCHEMA = _obj({
     "brand": _str("Publisher brand", enum=["ClearLabel Labs"]),

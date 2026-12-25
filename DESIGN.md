@@ -138,7 +138,7 @@ work/us-fire-tax-mcp/
 | `projected_fields` | array of string | 추정치 항목. 공식 수치만 쓰면 `[]` |
 | `assumptions` | array of string | 모델 가정과 한계(예: 주세 미포함, ACA 400% FPL만 모델링) |
 | `disclaimer` | string | "Educational planning tool only. Not tax, legal, investment, or financial advice..." |
-| `pro_workbook` | object | `{title, price_usd, bundle_price_usd: 49, bundle_note, url: null}` |
+| `pro_workbook` | object | `{title, price_usd, bundle_price_usd: 49, bundle_note, bundle_url, url}` (2026-12-25 기준 5종 Pro와 번들 모두 라이브) |
 
 `projected_fields` 예시:
 
@@ -256,17 +256,18 @@ work/us-fire-tax-mcp/
 ## 7. 무료에서 Pro로 이어지는 업셀 설계 (에러 없이, 간결하게)
 
 1. **계산 결과에는 광고 문장을 넣지 않는다.** `result`는 숫자와 판단 필드만 담는다.
-2. **연결 고리는 `meta.pro_workbook` 5개 필드뿐이다.**
+2. **연결 고리는 `meta.pro_workbook` 6개 필드뿐이다.**
    ```json
    "pro_workbook": {
      "title": "Roth Conversion Ladder Optimizer Pro (Excel workbook, 6 tabs)",
      "price_usd": 24,
      "bundle_price_usd": 49,
      "bundle_note": "All five ClearLabel Labs US FIRE Pro workbooks are bundled at $49.",
-     "url": null
+     "bundle_url": "https://yooniverse418.gumroad.com/l/us-fire-tax-wealth-suite-bundle?utm_source=github&utm_medium=mcp&utm_campaign=fire_launch",
+     "url": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=mcp&utm_campaign=fire_launch"
    }
    ```
-3. **깨진 링크를 만들지 않는다.** Gumroad 게시 전에는 `url: null`이다. 게시 후 각 툴의 `pro_workbook.url`만 채우면 스키마 변경 없이 링크가 살아난다. 404/placeholder URL이 응답에 실릴 일이 없다.
+3. **깨진 링크를 만들지 않는다.** Gumroad 게시 전에는 `url: null`이다. 게시 후 각 툴의 `pro_workbook.url`과 `pro_workbook.bundle_url`만 채우면 링크가 살아난다. 404/placeholder URL이 응답에 실릴 일이 없다. 2026-12-25 기준 5종 Pro와 $49 번들이 모두 게시되어 두 필드 모두 실제 라이브 URL이다.
 4. **에이전트 행동 지침은 `initialize.instructions`에 한 줄로 넣었다.** "meta.pro_workbook은 사용자가 스프레드시트나 직접 수정을 요청할 때만 언급한다." 매 응답마다 영업 멘트가 붙어 사용자 경험을 망치지 않게 한다.
 5. **업셀 시점**: (a) 사용자가 "엑셀로 받고 싶다 / 가정을 직접 바꾸고 싶다"고 할 때, (b) 연도별 15행 전체를 파일로 원할 때, (c) 여러 시나리오를 비교하고 싶을 때. 이때 단품 1개를 먼저 제안하고, 2개 이상 필요하면 번들 $49가 자연스럽다.
 6. **무료와 Pro의 차이를 정직하게**: 무료 MCP도 같은 엔진으로 같은 금액을 계산한다. Pro는 "내 가정을 직접 만지는 라이브 워크북"이지 "더 정확한 숫자"가 아니다.

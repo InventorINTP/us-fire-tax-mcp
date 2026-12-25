@@ -139,14 +139,16 @@ def test_meta_block_contract(name, call):
     pro = m["pro_workbook"]
     assert pro["price_usd"] in (19, 24)
     assert pro["bundle_price_usd"] == 49
+    utm = "utm_source=github&utm_medium=mcp&utm_campaign=fire_launch"
     expected_url = {
-        "calc_roth_conversion_ladder": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro",
-        "calc_401k_paycheck_plan": "https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro",
-        "calc_fire_bridge_sequence": "https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro",
-        "calc_roth_5year_basis": None,
-        "calc_dca_xirr_rebalance": None,
+        "calc_roth_conversion_ladder": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?" + utm,
+        "calc_401k_paycheck_plan": "https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro?" + utm,
+        "calc_fire_bridge_sequence": "https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro?" + utm,
+        "calc_roth_5year_basis": "https://yooniverse418.gumroad.com/l/roth-basis-5year-clock-ledger-pro?" + utm,
+        "calc_dca_xirr_rebalance": "https://yooniverse418.gumroad.com/l/dca-benchmark-rebalance-pro?" + utm,
     }
     assert pro["url"] == expected_url[name]
+    assert pro["bundle_url"] == "https://yooniverse418.gumroad.com/l/us-fire-tax-wealth-suite-bundle?" + utm
     for c in m["citations"]:
         assert set(c) == {"id", "authority", "reference", "url"}
 
