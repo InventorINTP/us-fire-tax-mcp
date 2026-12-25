@@ -8,7 +8,7 @@ and a prototype HTTP gateway for a future hosted tier.
 
 - Publisher: **ClearLabel Labs** (https://github.com/InventorINTP)
 - Contact: **medireply.team@gmail.com**
-- Pro Excel workbooks: **https://yooniverse418.gumroad.com**
+- Pro Excel workbooks: **https://yooniverse418.gumroad.com?utm_source=github&utm_medium=readme&utm_campaign=fire_launch**
 - License: **MIT**
 - Version: 0.1.0
 
@@ -124,7 +124,7 @@ Every `tools/call` result has `content[0].text` (the same JSON as a string) and
       "price_usd": 24,
       "bundle_price_usd": 49,
       "bundle_note": "All five ClearLabel Labs US FIRE Pro workbooks are bundled at $49.",
-      "url": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro"
+      "url": "https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch"
     }
   },
   "result": { "...": "tool specific, see schemas/" }
@@ -140,9 +140,9 @@ wants to edit assumptions.
 
 | Tool | Workbook | Price | Link |
 |---|---|---|---|
-| `calc_roth_conversion_ladder` | Roth Conversion Ladder Optimizer Pro | $24 | https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro |
-| `calc_401k_paycheck_plan` | 401(k) & Mega Backdoor Max-Out Paycheck Planner Pro | $19 | https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro |
-| `calc_fire_bridge_sequence` | FIRE Bridge Withdrawal Sequencer Pro | $24 | https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro |
+| `calc_roth_conversion_ladder` | Roth Conversion Ladder Optimizer Pro | $24 | https://yooniverse418.gumroad.com/l/roth-conversion-ladder-optimizer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
+| `calc_401k_paycheck_plan` | 401(k) & Mega Backdoor Max-Out Paycheck Planner Pro | $19 | https://yooniverse418.gumroad.com/l/401k-mega-backdoor-paycheck-planner-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
+| `calc_fire_bridge_sequence` | FIRE Bridge Withdrawal Sequencer Pro | $24 | https://yooniverse418.gumroad.com/l/fire-bridge-withdrawal-sequencer-pro?utm_source=github&utm_medium=readme&utm_campaign=fire_launch |
 | `calc_roth_5year_basis` | Roth Basis & 5-Year Clock Ledger Pro | $19 | coming soon (`url: null`) |
 | `calc_dca_xirr_rebalance` | DCA Actual-Return vs Benchmark & Rebalance Sheet Pro | $19 | coming soon (`url: null`) |
 
